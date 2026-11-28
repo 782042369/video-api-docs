@@ -170,7 +170,7 @@ footer p{margin:.3em 0}
 <h1>会打字，就能做视频和图片。</h1>
 <p class="lead">你只需要三步：拿到令牌 → 发一句话描述想要的画面 → 等一两分钟下载成品视频。想生成图片更简单，发一段描述直接出图。不用安装任何软件，写文字、传图片链接就行。</p>
 <div class="pills">
-<span class="pill"><i></i>sdtj · 按秒档（2.0 / 2.5）</span><span class="pill"><i></i>sdtj-2.0-fast / mini · 分辨率参数</span><span class="pill"><i></i>sdtj-2.5-flash-720p · flash 按条</span><span class="pill"><i></i>sdtj-2.5-条-720p · 图音视混合参考</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span>
+<span class="pill"><i></i>sdtj · 按秒档（2.0 / 2.5）</span><span class="pill"><i></i>sdtj-2.0-fast / mini · 分辨率参数</span><span class="pill"><i></i>sdtj-2.5-flash-720p · flash 按条</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span>
 </div></div>
 <div class="card base"><h3>API BASE URL</h3>
 <div class="urlbox"><code>https://ai.939593.xyz/v1</code><button class="copy-inline" onclick="copyText(this,'https://ai.939593.xyz/v1')">复制</button></div>
@@ -243,9 +243,9 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="mcard" id="card-sdtj"><h4><code>sdtj-2.0/2.5</code><span class="tag sec">按秒</span></h4>
 <p class="price">¥0.52–3.38 / 秒</p>
 <p>sdtj 按秒款：480P / 720P / 1080P / 4K 固定档按秒计费，参考视频时长同价计费。详见下方「sdtj · 按秒档」。</p></div>
-<div class="mcard" id="card-sdtj-2.5-条-720p"><h4><code>sdtj-2.5-条-720p</code><span class="tag per">按条</span></h4>
+<div class="mcard" id="card-sdtj-2.5-flash-720p"><h4><code>sdtj-2.5-flash-720p</code><span class="tag per">按条</span></h4>
 <p class="price">¥5.50 / 条</p>
-<p>一口价长片：固定 720P、5–30 秒；参考图 ≤30 张 + 参考视频 ≤10 段 + 参考音频 ≤10 段，约 10 分钟出片。</p></div>
+<p>flash 快速款：固定 720P、1–30 秒自由选，一条一结不乘时长；<code>prompt</code> 必填，参考图 / 参考视频 / 参考音频只收公网直链、不收 base64；不保证随时可用。详见下方「sdtj · 按条档」。</p></div>
 <div class="mcard" id="MiniMax-H3"><h4><code>MiniMax-H3</code>（官）<span class="tag sec">按秒</span></h4>
 <p class="price">¥0.30 / 0.40 每秒</p>
 <p>官方通道。全参数旗舰：文生 / 图生 / 参考视频 / 参考音频（9 图 + 3 视频 + 3 音频）；<code>resolution</code> 选 768p / 2k（缺省 768p），768P ¥0.30/秒、2K ¥0.40/秒，画幅用 <code>aspect_ratio</code>。</p></div>
@@ -281,15 +281,9 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="note"><b>i</b><span>按秒档：输出视频秒数与参考视频秒数都计价，单价相同；sdtj-2.0 完成后按上游 billing_seconds 结算，sdtj-2.5 按参考视频与生成视频总秒数结算，多退少补。fast / mini 款分辨率为 <code>resolution</code> 请求参数（480p / 720p，缺省 720p，1080p/4K 为旗舰版独占）。最准的价格以「模型广场」为准。</span></div>
 <h3 id="sdtj-percall">sdtj · 按条档（2.5 / 720P，一口价）</h3>
 <table><tr><th>模型</th><th>价格/条</th><th>时长 / 分辨率</th><th>参考素材与说明</th></tr>
-<tr id="sdtj-2.5-条-720p"><td><code>sdtj-2.5-条-720p</code></td><td>¥5.50</td><td>5–30 秒 · 720P</td><td>≤30 张参考图 + 10 段参考视频 + 10 段参考音频（素材只收公网直链、不收 base64）；16:9 / 9:16 / 21:9 等画幅；约 10 分钟出片</td></tr>
 <tr id="sdtj-2.5-flash-720p"><td><code>sdtj-2.5-flash-720p</code></td><td>¥5.50</td><td>1–30 秒自由选 · 720P · flash 快速款</td><td>一条一结不乘时长，时长随意不影响价格；<code>prompt</code> 必填；参考图/视频/音频只收公网直链、不收 base64；不保证随时可用</td></tr>
 </table>
 <div class="note"><b>i</b><span>按次档像点菜一口价：时长在范围内随便选，不影响价格；按秒档像打电话：做几秒付几秒。所有视频模型都走 <code>POST /v1/videos</code>，素材直链可用 <a href="#refvideo">上传服务</a>。最准的价格以「模型广场」为准。</span></div>
-<h3 id="sdtj-percall-example">示例：sdtj-2.5-条-720p 参考图 / 视频 / 音频混合生成（720P · 24 秒）</h3>
-<div class="endpoint"><span class="m">POST</span>/v1/videos · sdtj-2.5-条-720p</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "sdtj-2.5-条-720p",<br>    "prompt": "参考图中的少女在海边奔跑，镜头跟随，黄昏光线",<br>    "duration": 24,<br>    "ratio": "16:9",<br>    "image_urls": ["https://h3file.939593.xyz/f/xxxx.jpg"],<br>    "video_urls": ["https://h3file.939593.xyz/f/xxxx.mp4"],<br>    "audio_urls": ["https://h3file.939593.xyz/f/xxxx.mp3"]<br>  }'</code></pre>
-<p>参考视频 / 音频与参考图一样直接给公网 URL（<code>video_urls</code> / <code>audio_urls</code>，数组），服务端会自动下载后转发给模型；<strong>不收 base64</strong>，只收公网直链。合并计数：图 ≤30、视频 ≤10、音频 ≤10。素材打不开会直接报错，不扣费。</p>
-<p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px">固定 720P、5–30 秒（<code>duration</code> 不填默认 5 秒），一口价 ¥5.50/次与时长无关；约 10 分钟出片。</p>
 <h3 id="wan3">Wan 3.0（官转 · 返回官链）</h3>
 <table><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th></tr>
 <tr id="wan3.0-video"><td><code>wan3.0-video</code>（官转）</td><td>¥0.15 / 秒</td><td>¥0.30 / 秒</td><td>¥0.60 / 秒</td></tr>
@@ -323,11 +317,8 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <table><tr><th>模型</th><th>素材字段</th><th>说明</th></tr>
 <tr><td>H3 系列（image / 720p / 2k / 官方 MiniMax-H3）</td><td><code>input_reference</code>: string[]</td><td>参考图 URL 数组，最多 9 张，重复 URL 自动去重；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code>，也可用 <code>ref_image_0</code>…<code>ref_image_8</code> 逐张指定。</td></tr>
 <tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_videos</code>: string[]</td><td>参考视频直链数组（≤3 段），AI 沿用其人物与运镜；也可传参考图 / 参考音频（image 款仅收参考图，不收视频 / 音频）。</td></tr>
-<tr><td><code>sdtj-2.5-条-720p</code>（按次）</td><td><code>images</code>（别名 <code>image_urls</code> / <code>image_refs</code> / <code>reference_images</code> / <code>input_reference</code>，或首尾帧 <code>start_frame</code> + <code>end_frame</code>，亦收 <code>first_frame</code> / <code>last_frame</code>）+ <code>reference_videos</code>（别名 <code>video_urls</code> / <code>videos</code>）+ <code>reference_audios</code>（别名 <code>audio_urls</code> / <code>audios</code>）</td><td>只收<strong>公网 URL 直链</strong>（不收 base64）：参考图 ≤30 张、参考视频 ≤10 段、参考音频 ≤10 段；时长 <code>duration</code> 5–30 整数（默认 5），画幅 <code>ratio</code>（别名 <code>aspect_ratio</code>），分辨率固定 720P。素材打不开会直接报错，不扣费。</td></tr>
 <tr><td>Grok 系列（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td><code>image_url</code>（首帧图）/ <code>image_urls</code>（多图 ≤7，fast）</td><td>全系不支持参考视频；preview 仅图生（<code>image_url</code> 必传）；素材传公网 URL。</td></tr>
 </table>
-<h3 id="example-frames">示例：首尾帧（sdtj-2.5-条-720p 按次）</h3>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "sdtj-2.5-条-720p",<br>    "prompt": "镜头从首帧缓慢推进，自然过渡到尾帧场景",<br>    "first_frame": "https://example.com/opening.jpg",<br>    "last_frame": "https://example.com/ending.jpg",<br>    "duration": 8,<br>    "aspect_ratio": "16:9"<br>  }'</code></pre>
 <div class="note ok"><b>✓</b><span>给图片/音频素材的规矩只有一条：必须是一个「任何人点开这个网址都能看到」的公开链接。只存在你自己电脑里的文件、需要登录才能看的链接都不行。没有直链？用 <a href="https://h3file.939593.xyz" target="_blank">素材上传服务</a>传一下就能拿到（12 小时有效）。放心，素材打不开导致失败的任务不会收你的钱。</span></div>
 </section>
 
@@ -347,11 +338,8 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <h3 id="ref-assets-usage">图片 / 音频怎么用</h3>
 <p>上传方式一模一样（<code>curl -F "file=@xxx.jpg" https://h3file.939593.xyz/upload</code>），拿到的直链按素材类型填进对应字段：</p>
 <table><tr><th>素材类型</th><th>填哪个字段</th><th>适配模型</th></tr>
-<tr><td>参考视频</td><td><code>reference_videos</code>（sdtj-2.5-条-720p 亦收 <code>video_urls</code>）</td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>sdtj-2.5-条-720p</code>（≤10 段）</td></tr>
-<tr><td>参考图片</td><td><code>input_reference</code>（数组；sdtj-2.5-条-720p 用 <code>images</code>）</td><td><code>minimax-h3-image</code> / <code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）/ <code>sdtj-2.5-条-720p</code>（H3 系 ≤9 张、按条档 ≤30 张）</td></tr>
-<tr><td>首尾帧图片</td><td><code>start_frame</code> + <code>end_frame</code>（亦收 <code>first_frame</code> / <code>last_frame</code>）</td><td><code>sdtj-2.5-条-720p</code>（两帧均必填）</td></tr>
-<tr><td>sdtj 按条档参考图 / 首尾帧</td><td><code>images</code>（数组）、<code>start_frame</code> + <code>end_frame</code>（亦收 <code>first_frame</code> / <code>last_frame</code>）</td><td><code>sdtj-2.5-条-720p</code>（图 ≤30 张）</td></tr>
-<tr><td>sdtj 按条档参考音频</td><td><code>reference_audios</code>（数组，亦收 <code>audio_urls</code>）</td><td><code>sdtj-2.5-条-720p</code>：≤10 段（只收公网直链）</td></tr>
+<tr><td>参考视频</td><td><code>reference_videos</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段</td></tr>
+<tr><td>参考图片</td><td><code>input_reference</code>（数组）</td><td><code>minimax-h3-image</code> / <code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方），H3 系 ≤9 张</td></tr>
 <tr><td>Grok 首帧图 / 参考图</td><td><code>image_url</code> / <code>image_urls</code></td><td>Grok 系列按次档（preview 必传 <code>image_url</code>；不支持参考视频）</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>素材直链的规矩：必须是公网可访问的链接。没有自己的图床/网盘直链？用上面第 1 步的上传服务就行，12 小时有效期内提交任务足够了。</span></div>
@@ -412,7 +400,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>sdtj-2.0-720p</code> / <code>-1080p</code> / <code>-4k</code></td><td>按实际计费秒数（输出 + 参考视频）</td><td>720P ¥0.65、1080P ¥1.56、4K ¥3.38 / 秒（同价计参考视频秒数）</td></tr>
 <tr><td><code>sdtj-2.0-fast</code> / <code>sdtj-2.0-mini</code></td><td>按实际计费秒数（输出 + 参考视频）</td><td>fast：480P ¥0.26、720P ¥0.52；mini：480P ¥0.16、720P ¥0.33 每秒（<code>resolution</code> 未传按 720P 计）</td></tr>
 <tr><td><code>sdtj-2.5-480p</code> / <code>-720p</code> / <code>-1080p</code></td><td>按参考视频与生成视频总计费秒数</td><td>480P ¥0.52、720P ¥0.91、1080P ¥2.60 / 秒（多退少补）</td></tr>
-<tr><td>sdtj 按条档（<code>sdtj-2.5-条-720p</code>）</td><td>按成功生成次数</td><td>一口价 ¥5.50/条，不乘时长；720P · 5–30 秒，参考素材图 ≤30 / 视频 ≤10 / 音频 ≤10</td></tr>
 <tr><td>flash 按条档（<code>sdtj-2.5-flash-720p</code>）</td><td>按成功生成次数</td><td>一口价 ¥5.50/条，1–30 秒自由选 · 720P；prompt 必填，参考素材只收公网直链；不保证随时可用</td></tr>
 <tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
 <tr><td>Grok 按次档（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td>按成功生成次数</td><td>一口价 ¥0.8 / ¥1 / ¥1.2 每次（对应 0.8r / 1r / 1.2r）；失败不扣费，时长 6 / 10 / 15 秒任选不影响价格</td></tr>
