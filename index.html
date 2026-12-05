@@ -241,7 +241,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <p>支持满参数：9 图 + 3 视频 + 3 音频。固定 720P（请求里 <code>resolution</code> 写 <code>720p</code>），5–15 秒，统一 ¥0.15/秒。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
 
 <div class="mcard" id="card-sdj"><h4><code>sdj-2.0/2.5</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.19–6.13 / 秒</p>
+<p class="price">¥0.24–7.66 / 秒</p>
 <p>按秒新款：分辨率不再写进模型名，改成请求里传 <code>resolution</code>（480p / 720p / 1080p / 4k，不传按 480P 算），同一款模型想省钱就调低、要清晰就调高。<b>参考视频不另收费</b>，只按出片秒数结算。详见下方「sdj · 按秒档」。</p></div>
 <div class="mcard" id="card-wan3"><h4><code>wan3.0-video</code><span class="tag sec">按秒</span></h4>
 <p class="price">¥0.15–0.60 / 秒</p>
@@ -270,11 +270,11 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="note"><b>i</b><span>按次档像点菜一口价：时长在范围内随便选，不影响价格；按秒档像打电话：做几秒付几秒。所有视频模型都走 <code>POST /v1/videos</code>，素材直链可用 <a href="#refvideo">上传服务</a>。最准的价格以「模型广场」为准。</span></div>
 <h3 id="sdj-table">sdj · 按秒档（分辨率用参数选，参考视频不收费）</h3>
 <table><tr><th>模型</th><th>可选分辨率</th><th>价格</th><th>说明</th></tr>
-<tr id="sdj-2.0"><td><code>sdj-2.0</code></td><td><code>resolution</code>：480p / 720p / 1080p / 4k（不传按 480p）</td><td>480P ¥0.38、720P ¥0.46、1080P ¥1.125、4K ¥3.10 / 秒</td><td>标准款；参考视频不收费，按出片秒数结算</td></tr>
-<tr id="sdj-2.5"><td><code>sdj-2.5</code></td><td><code>resolution</code>：480p / 720p / 1080p / 4k（不传按 480p）</td><td>480P ¥0.42、720P ¥0.68、1080P ¥2.96、4K ¥6.125 / 秒</td><td>画质更好的标准款；参考视频不收费，按出片秒数结算</td></tr>
-<tr id="sdj-2.0-fast"><td><code>sdj-2.0-fast</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.27、720P ¥0.38 / 秒</td><td>快速款；出片快，只开放到 720P</td></tr>
-<tr id="sdj-2.0-mini"><td><code>sdj-2.0-mini</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.19、720P ¥0.26 / 秒</td><td>轻量款，最便宜的一档；只开放到 720P</td></tr>
-<tr id="sdj-2.5-flash"><td><code>sdj-2.5-flash</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.36、720P ¥0.58 / 秒</td><td>2.5 代的 flash 快速款；只开放到 720P</td></tr>
+<tr id="sdj-2.0"><td><code>sdj-2.0</code></td><td><code>resolution</code>：480p / 720p / 1080p / 4k（不传按 480p）</td><td>480P ¥0.475、720P ¥0.575、1080P ¥1.40625、4K ¥3.875 / 秒</td><td>标准款；参考视频不收费，按出片秒数结算</td></tr>
+<tr id="sdj-2.5"><td><code>sdj-2.5</code></td><td><code>resolution</code>：480p / 720p / 1080p / 4k（不传按 480p）</td><td>480P ¥0.525、720P ¥0.85、1080P ¥3.7、4K ¥7.65625 / 秒</td><td>画质更好的标准款；参考视频不收费，按出片秒数结算</td></tr>
+<tr id="sdj-2.0-fast"><td><code>sdj-2.0-fast</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.3375、720P ¥0.475 / 秒</td><td>快速款；出片快，只开放到 720P</td></tr>
+<tr id="sdj-2.0-mini"><td><code>sdj-2.0-mini</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.2375、720P ¥0.325 / 秒</td><td>轻量款，最便宜的一档；只开放到 720P</td></tr>
+<tr id="sdj-2.5-flash"><td><code>sdj-2.5-flash</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.45、720P ¥0.725 / 秒</td><td>2.5 代的 flash 快速款；只开放到 720P</td></tr>
 </table>
 <div class="note"><b>i</b><span>sdj 的分辨率不写进模型名，同一个模型名用 <code>resolution</code> 参数选清晰度，想省钱就调低、要清晰就调高；<b>不传 <code>resolution</code> 时按 480p 出片、也按 480P 计费</b>。<b>参考视频部分不收费</b>，只按成片秒数结算，所以喂参考视频时账单不会因为参考片长而变高。</span></div>
 <h3 id="wan3">Wan 3.0（官转 · 返回官链）</h3>
@@ -390,7 +390,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>minimax-h3-720p</code>（参考视频版）</td><td>按实际生成秒数</td><td>固定 720P，统一 ¥0.15/秒；支持满参数：9 图 + 3 视频 + 3 音频</td></tr>
 
 <tr><td><code>MiniMax-H3</code>（全参旗舰 · 官方通道）</td><td>按实际生成秒数 × 分辨率档</td><td>768P ¥0.30、2K ¥0.40 / 秒（<code>resolution</code> 选 768p / 2k，缺省 768p；全参数：9 图 + 3 视频 + 3 音频）</td></tr>
-<tr><td><code>sdj-2.0</code> / <code>sdj-2.5</code> / <code>-fast</code> / <code>-mini</code> / <code>-flash</code></td><td>按出片秒数（<b>参考视频不收费</b>）</td><td><code>resolution</code> 选档：sdj-2.0 480P ¥0.38、720P ¥0.46、1080P ¥1.125、4K ¥3.10；sdj-2.5 480P ¥0.42、720P ¥0.68、1080P ¥2.96、4K ¥6.125；fast 480P ¥0.27、720P ¥0.38；mini 480P ¥0.19、720P ¥0.26；flash 480P ¥0.36、720P ¥0.58 / 秒（不传按 480P 计）</td></tr>
+<tr><td><code>sdj-2.0</code> / <code>sdj-2.5</code> / <code>-fast</code> / <code>-mini</code> / <code>-flash</code></td><td>按出片秒数（<b>参考视频不收费</b>）</td><td><code>resolution</code> 选档：sdj-2.0 480P ¥0.475、720P ¥0.575、1080P ¥1.40625、4K ¥3.875；sdj-2.5 480P ¥0.525、720P ¥0.85、1080P ¥3.7、4K ¥7.65625；fast 480P ¥0.3375、720P ¥0.475；mini 480P ¥0.2375、720P ¥0.325；flash 480P ¥0.45、720P ¥0.725 / 秒（不传按 480P 计）</td></tr>
 <tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
 <tr><td>Grok 按次档（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td>按成功生成次数</td><td>一口价 ¥0.8 / ¥1 / ¥1.2 每次（对应 0.8r / 1r / 1.2r）；失败不扣费，时长 6 / 10 / 15 秒任选不影响价格</td></tr>
 <tr><td>GPT Image 系列（<code>gpt-image-2</code> / <code>-high</code> / <code>2.5-flare</code> / <code>2.5-sunburst</code>）</td><td>按成功张数</td><td>¥0.10 / 张（n 为张数，失败不扣费）</td></tr>
