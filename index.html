@@ -254,7 +254,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <p>全能参考款：文生视频、首尾帧、参考图 / 参考视频 / 参考音频一个模型全包，4–45 秒，480P / 720P / 1080P 三档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 720P 计费）。参考视频秒数与输出秒数一起计费。详见下方「HappyWan」。</p></div>
 <div class="mcard" id="MiniMax-H3"><h4><code>MiniMax-H3</code>（官）<span class="tag sec">按秒</span></h4>
 <p class="price">¥0.30 / 0.40 每秒</p>
-<p>官方通道。全参数旗舰：文生 / 图生 / 参考视频 / 参考音频（9 图 + 3 视频 + 3 音频）；<code>resolution</code> 选 768p / 2k（缺省 768p），768P ¥0.30/秒、2K ¥0.40/秒，画幅用 <code>aspect_ratio</code>。</p></div>
+<p>官方通道。全参数旗舰：文生 / 图生 / 首尾帧 / 参考视频 / 参考音频（9 图 + 3 视频 + 3 音频，首尾帧单独使用）；<code>resolution</code> 选 768p / 2k（缺省 768p），768P ¥0.30/秒、2K ¥0.40/秒，画幅用 <code>aspect_ratio</code>。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
 <div class="mcard" id="grok-imagine-video"><h4><code>grok-imagine-video</code><span class="tag per">按次</span></h4>
 <p class="price">¥0.8 / 次</p>
 <p>Grok 想象视频·标准版：文生、图生（首帧图）；6 / 10 / 15 秒，16:9 / 9:16，固定 720P，一口价。不支持参考视频。</p></div>
@@ -268,9 +268,9 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <h3 id="minimax-h3-table">MiniMax H3 系列 · 按秒档（做几秒付几秒）</h3>
 <table><tr><th>模型</th><th>计费</th><th>时长上限</th><th>分辨率</th><th>参考素材字段</th></tr>
 <tr><td><code>minimax-h3-image</code></td><td>按秒</td><td>15 秒</td><td>固定输出</td><td>仅参考图（≤9 张）；统一 ¥0.075/秒</td></tr>
-<tr><td><code>minimax-h3-720p</code></td><td>按秒</td><td>15 秒</td><td>固定 720P</td><td>支持满参数：9 图 + 3 视频 + 3 音频；统一 ¥0.15/秒</td></tr>
+<tr><td><code>minimax-h3-720p</code></td><td>按秒</td><td>15 秒</td><td>固定 720P</td><td>支持满参数：9 图 + 3 视频 + 3 音频 + 首尾帧；统一 ¥0.15/秒</td></tr>
 
-<tr><td><code>MiniMax-H3</code>（官方通道）</td><td>按秒</td><td>15 秒</td><td><code>resolution</code> 选 768p / 2k（缺省 768p）</td><td>支持满参数：9 图 + 3 视频 + 3 音频；768P ¥0.30/秒、2K ¥0.40/秒</td></tr>
+<tr><td><code>MiniMax-H3</code>（官方通道）</td><td>按秒</td><td>15 秒</td><td><code>resolution</code> 选 768p / 2k（缺省 768p）</td><td>支持满参数：9 图 + 3 视频 + 3 音频 + 首尾帧；768P ¥0.30/秒、2K ¥0.40/秒</td></tr>
 </table>
 <div class="note"><b>i</b><span>小贴士：在架 H3 三款：minimax-h3-image 固定输出、统一 ¥0.075/秒（仅收参考图 ≤9 张）；minimax-h3-720p 固定 720P、统一 ¥0.15/秒；官方通道 MiniMax-H3 按分辨率计价：768P ¥0.30/秒、2K ¥0.40/秒。三款均支持满参数（9 图 + 3 视频 + 3 音频，image 款仅参考图）。最准的价格以网站「模型广场」页面显示为准。</span></div>
 <div class="note"><b>i</b><span>按次档像点菜一口价：时长在范围内随便选，不影响价格；按秒档像打电话：做几秒付几秒。所有视频模型都走 <code>POST /v1/videos</code>，素材直链可用 <a href="#refvideo">上传服务</a>。最准的价格以「模型广场」为准。</span></div>
@@ -329,11 +329,17 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <h3 id="materials">各工作流参考素材</h3>
 <table><tr><th>模型</th><th>素材字段</th><th>说明</th></tr>
 <tr><td>H3 系列（image / 720p / 2k / 官方 MiniMax-H3）</td><td><code>input_reference</code>: string[]</td><td>参考图 URL 数组，最多 9 张，重复 URL 自动去重；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code>，也可用 <code>ref_image_0</code>…<code>ref_image_8</code> 逐张指定。</td></tr>
-<tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_videos</code>: string[]</td><td>参考视频直链数组（≤3 段），AI 沿用其人物与运镜；也可传参考图 / 参考音频（image 款仅收参考图，不收视频 / 音频）。</td></tr>
+<tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_videos</code>: string[]</td><td>参考视频直链数组（≤3 段），AI 沿用其人物与运镜；兼容 <code>videos</code> / <code>video_urls</code>，单段也可用 <code>reference_video</code> / <code>video_url</code>（image 款仅收参考图，不收视频 / 音频）。</td></tr>
+<tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_audios</code>: string[]</td><td>参考音频直链数组（≤3 段），AI 沿用其音色与节奏；兼容 <code>audios</code> / <code>audio_urls</code>，单段也可用 <code>audio</code> / <code>audio_url</code>。</td></tr>
+<tr><td>H3 系列（720p / 官方 MiniMax-H3）</td><td><code>first_frame</code> / <code>last_frame</code>: string</td><td>首尾帧直链（也接受 <code>first_image</code> / <code>last_image</code>），尾帧可不传：画面从首帧开始、到尾帧结束。首尾帧须单独使用，不与参考图 / 视频 / 音频混用；此模式下画幅跟随首帧图，无需再传 <code>aspect_ratio</code>。</td></tr>
 <tr><td>Grok 系列（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td><code>image_url</code>（首帧图）/ <code>image_urls</code>（多图 ≤7，fast）</td><td>全系不支持参考视频；preview 仅图生（<code>image_url</code> 必传）；素材传公网 URL。</td></tr>
 <tr><td><code>happywan</code></td><td><code>input_reference</code>（参考图 ≤50）/ <code>reference_videos</code>（≤10 段）/ <code>reference_audios</code>（≤10 段）/ <code>first_frame</code> + <code>last_frame</code></td><td>全能参考：图 / 视频 / 音频可混用；首尾帧须单独使用，不与参考素材混用；参考视频秒数计入费用。</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>给图片/音频素材的规矩只有一条：必须是一个「任何人点开这个网址都能看到」的公开链接。只存在你自己电脑里的文件、需要登录才能看的链接都不行。没有直链？用 <a href="https://h3file.939593.xyz" target="_blank">素材上传服务</a>传一下就能拿到（12 小时有效）。放心，素材打不开导致失败的任务不会收你的钱。</span></div>
+<div class="note warn"><b>!</b><span>官方通道 MiniMax-H3 的三条硬规矩，违反了会在<b>扣费前</b>被拦下（400，不扣钱）：① 参考图最多 9 张、参考视频和参考音频各最多 3 段；② 首尾帧只能单独用，不能和参考图 / 视频 / 音频一起传；③ 素材必须是公网 http(s) 直链，不能把文件内容（base64 / data URL）直接塞进请求。</span></div>
+<div class="endpoint"><span class="m">POST</span>/v1/videos · 示例：MiniMax-H3 首尾帧（画面从首帧过渡到尾帧）</div>
+<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "MiniMax-H3",<br>    "prompt": "镜头缓缓推进，人物从站定到转身微笑",<br>    "seconds": 5,<br>    "resolution": "768p",<br>    "first_frame": "https://h3file.939593.xyz/f/first.jpg",<br>    "last_frame": "https://h3file.939593.xyz/f/last.jpg"<br>  }'</code></pre>
+<p style="color:var(--muted);font-size:13.5px">只传首帧也可以（去掉 <code>last_frame</code> 即可）。多图参考、参考视频的写法见上面的素材表，参考图示例见 <a href="#quickstart">快速开始</a>。</p>
 </section>
 
 <section id="refvideo"><div class="eyebrow">REFERENCE ASSETS</div><h2>参考素材全流程（上传 → 生成 → 轮询 → 下载）</h2>
@@ -354,6 +360,8 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <table><tr><th>素材类型</th><th>填哪个字段</th><th>适配模型</th></tr>
 <tr><td>参考视频</td><td><code>reference_videos</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>happywan</code> ≤10 段（参考视频秒数计费）</td></tr>
 <tr><td>参考图片</td><td><code>input_reference</code>（数组）</td><td><code>minimax-h3-image</code> / <code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方），H3 系 ≤9 张；<code>happywan</code> ≤50 张</td></tr>
+<tr><td>参考音频</td><td><code>reference_audios</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>happywan</code> ≤10 段</td></tr>
+<tr><td>首尾帧</td><td><code>first_frame</code> + <code>last_frame</code>（尾帧可不传）</td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）/ <code>happywan</code>；须单独使用，不与参考图 / 视频 / 音频混用</td></tr>
 <tr><td>Grok 首帧图 / 参考图</td><td><code>image_url</code> / <code>image_urls</code></td><td>Grok 系列按次档（preview 必传 <code>image_url</code>；不支持参考视频）</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>素材直链的规矩：必须是公网可访问的链接。没有自己的图床/网盘直链？用上面第 1 步的上传服务就行，12 小时有效期内提交任务足够了。</span></div>
@@ -410,7 +418,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>minimax-h3-image</code></td><td>按实际生成秒数</td><td>固定输出分辨率，统一 ¥0.075/秒（仅参考图 ≤9 张）</td></tr>
 <tr><td><code>minimax-h3-720p</code>（参考视频版）</td><td>按实际生成秒数</td><td>固定 720P，统一 ¥0.15/秒；支持满参数：9 图 + 3 视频 + 3 音频</td></tr>
 
-<tr><td><code>MiniMax-H3</code>（全参旗舰 · 官方通道）</td><td>按实际生成秒数 × 分辨率档</td><td>768P ¥0.30、2K ¥0.40 / 秒（<code>resolution</code> 选 768p / 2k，缺省 768p；全参数：9 图 + 3 视频 + 3 音频）</td></tr>
+<tr><td><code>MiniMax-H3</code>（全参旗舰 · 官方通道）</td><td>按实际生成秒数 × 分辨率档</td><td>768P ¥0.30、2K ¥0.40 / 秒（<code>resolution</code> 选 768p / 2k，缺省 768p；全参数：9 图 + 3 视频 + 3 音频 + 首尾帧）</td></tr>
 <tr><td><code>sdj-2.0</code> / <code>sdj-2.5</code> / <code>-fast</code> / <code>-mini</code> / <code>-flash</code></td><td>按出片秒数；1080P / 4K 带参考视频按出片 + 参考片秒数</td><td><code>resolution</code> 选档：sdj-2.0 480P ¥0.231、720P ¥0.497、1080P ¥1.239、4K ¥2.527；sdj-2.5 480P ¥0.336、720P ¥0.756、1080P ¥1.871（暂不开放 4K）；fast 480P ¥0.186、720P ¥0.400；mini 480P ¥0.116、720P ¥0.248；flash 480P ¥0.221、720P ¥0.497 / 秒（不传按 480P 计）。<b>参考视频</b>：480P / 720P 不加价；1080P / 4K 带参考视频按参考视频价（sdj-2.0 为 ¥1.012 / ¥2.640，sdj-2.5 为 ¥1.738，参考片秒数一起计）</td></tr>
 <tr><td><code>sd-2.5-条</code> / <code>sd-2.5-flash-720p-条</code>（按条档）</td><td>按成功生成条数</td><td>一口价 ¥6 / ¥5 每条；时长不影响价格（flash 固定 720P、1–30 秒任选），失败不扣费</td></tr>
 <tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
@@ -460,7 +468,7 @@ npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill '*'</code></pre>
 <p>出问题时别慌，报错信息里都会写原因（message 字段）。找客服或管理员排查时，把「时间 + 模型名 + 任务编号 + 报错内容」一起发过去就好：</p>
 <pre><code>// 参数错误（400）<br>{<br>  "error": {<br>    "message": "prompt is required (request id: ...)",<br>    "type": "new_api_error",<br>    "code": ""<br>  }<br>}<br><br>// 任务不存在（400）<br>{ "code": "task_not_exist", "message": "task_not_exist", "data": null }</code></pre>
 <table><tr><th>状态码</th><th>含义</th><th>建议</th></tr>
-<tr><td>400</td><td>填写有误</td><td>检查模型名拼写、描述是否为空、时长范围、素材链接能否打开。</td></tr>
+<tr><td>400</td><td>填写有误</td><td>检查模型名拼写、描述是否为空、时长范围、素材链接能否打开。参考素材超出数量、首尾帧与参考素材混用、素材不是公网直链，同样会被拦下报 400，不扣钱。</td></tr>
 <tr><td>401 / 403</td><td>钥匙不对</td><td>令牌抄错/被禁用，或你的分组用不了这个模型。</td></tr>
 <tr><td>402</td><td>余额不足</td><td>充值或更换有额度的账号。</td></tr>
 <tr><td>404</td><td>路径或资源不存在</td><td>确认 API Base URL 与任务 ID；本站无 <code>/v1/videos/generations</code> 路径。</td></tr>
