@@ -170,7 +170,7 @@ footer p{margin:.3em 0}
 <h1>会打字，就能做视频和图片。</h1>
 <p class="lead">你只需要三步：拿到令牌 → 发一句话描述想要的画面 → 等一两分钟下载成品视频。想生成图片更简单，发一段描述直接出图。不用安装任何软件，写文字、传图片链接就行。</p>
 <div class="pills">
-<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5 / ¥6 一条</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span>
+<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5 / ¥6 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span>
 </div></div>
 <div class="card base"><h3>API BASE URL</h3>
 <div class="urlbox"><code>https://ai.939593.xyz/v1</code><button class="copy-inline" onclick="copyText(this,'https://ai.939593.xyz/v1')">复制</button></div>
@@ -246,6 +246,9 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="mcard" id="card-sd-perpiece"><h4><code>sd-2.5-条</code> / <code>sd-2.5-flash-720p-条</code><span class="tag per">按次</span></h4>
 <p class="price">¥6 / ¥5 一条</p>
 <p>按条款：一条视频一口价，做多久都是那个价（时长用 <code>seconds</code> 指定，不乘进价格）。<code>sd-2.5-条</code> 是 2.5 标准款，¥6 一条；<code>sd-2.5-flash-720p-条</code> 是 flash 快速款，固定 720P、1–30 秒任选，¥5 一条，不保证随时可用。详见下方「sd 2.5 · 按条档」。</p></div>
+<div class="mcard" id="kling-4.5-preview"><h4><code>kling-4.5-preview</code><span class="tag sec">按秒</span></h4>
+<p class="price">¥0.288 / ¥0.720 / 秒</p>
+<p>4.5 预览款：480P / 1080P 两档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 480P 计费），时长 4–45 秒（不传按 5 秒）；按实际输出秒数结算，480p / 1080p 之外的档位会在扣费前被拦下。详见下方「kling-4.5-preview」。</p></div>
 <div class="mcard" id="card-wan3"><h4><code>wan3.0-video</code><span class="tag sec">按秒</span></h4>
 <p class="price">¥0.15–0.60 / 秒</p>
 <p>官转款：480P / 720P / 1080P 三档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 1080P 计费）。参考视频秒数与输出秒数一起计费。任务完成后查进度接口会<b>直接返回官方成品直链</b>，不用走中转下载。详见下方「Wan 3.0」。</p></div>
@@ -289,6 +292,11 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr id="sd-2.5-flash-720p-条"><td><code>sd-2.5-flash-720p-条</code></td><td>¥5 / 条</td><td>1–30 秒任选 · 固定 720P</td><td>flash 快速款；按条计费，时长不影响价格；不保证随时可用</td></tr>
 </table>
 <div class="note"><b>i</b><span>按条款像点菜一口价：<code>seconds</code> 只决定片子多长，不乘进价格；只有拿到成品才扣一条的钱，失败不扣费、冻结额度自动退回。请求示例：<code>{"model":"sd-2.5-flash-720p-条","prompt":"一只橘猫在窗台晒太阳","seconds":5}</code>。</span></div>
+<h3 id="kling-table">kling-4.5-preview（480P / 1080P 按秒，按实际输出秒数结算）</h3>
+<table><tr><th>模型</th><th>可选分辨率</th><th>价格</th><th>说明</th></tr>
+<tr id="kling-4.5-preview-row"><td><code>kling-4.5-preview</code></td><td><code>resolution</code>：480p / 1080p（不传按 480p）</td><td>480P ¥0.288、1080P ¥0.720 / 秒</td><td>时长 4–45 秒（不传按 5 秒）；按实际输出秒数结算；其它档位会在扣费前被拦下</td></tr>
+</table>
+<div class="note"><b>i</b><span>请求示例：<code>{"model":"kling-4.5-preview","prompt":"一只橘猫在窗台晒太阳","seconds":5,"resolution":"480p"}</code>；要 1080P 就把 <code>resolution</code> 换成 <code>1080p</code>，价格按档位算。</span></div>
 <h3 id="wan3">Wan 3.0（官转 · 返回官链）</h3>
 <table><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th></tr>
 <tr id="wan3.0-video"><td><code>wan3.0-video</code>（官转）</td><td>¥0.15 / 秒</td><td>¥0.30 / 秒</td><td>¥0.60 / 秒</td></tr>
@@ -324,7 +332,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>prompt</code></td><td>string</td><td>必填。用一句大白话描述你要的画面：谁、在干嘛、什么风格，写得越具体效果越好。</td></tr>
 <tr><td><code>seconds</code> / <code>duration</code> / <code>duration_seconds</code></td><td>number</td><td>要做几秒的视频。三个名字等效，填一个就行，填整数（如 5、10）。各模型有自己的时长范围（见目录），超了会在扣费前被拦下。</td></tr>
 <tr><td><code>aspect_ratio</code></td><td>string</td><td>画面形状：<code>16:9</code> 电视横屏、<code>9:16</code> 手机竖屏（发抖音用这个）、<code>1:1</code> 方形。</td></tr>
-<tr><td><code>resolution</code> / <code>size</code></td><td>string</td><td>清晰度：480P 省钱、720P 更清楚（部分按秒款还有 1080P / 4K）。固定分辨率的模型填了也忽略。sdj 系列靠这个参数选档（480p / 720p / 1080p / 4k，不传按 480p 出片、按 480P 计费）；happywan 也靠它选档（480p / 720p / 1080p，不传按 720p 出片、按 720P 计费）。</td></tr>
+<tr><td><code>resolution</code> / <code>size</code></td><td>string</td><td>清晰度：480P 省钱、720P 更清楚（部分按秒款还有 1080P / 4K）。固定分辨率的模型填了也忽略。sdj 系列靠这个参数选档（480p / 720p / 1080p / 4k，不传按 480p 出片、按 480P 计费）；happywan 也靠它选档（480p / 720p / 1080p，不传按 720p 出片、按 720P 计费）；kling-4.5-preview 也靠它选档（480p / 1080p，不传按 480p 出片、按 480P 计费）。</td></tr>
 </table>
 <h3 id="materials">各工作流参考素材</h3>
 <table><tr><th>模型</th><th>素材字段</th><th>说明</th></tr>
@@ -421,6 +429,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>MiniMax-H3</code>（全参旗舰 · 官方通道）</td><td>按实际生成秒数 × 分辨率档</td><td>768P ¥0.30、2K ¥0.40 / 秒（<code>resolution</code> 选 768p / 2k，缺省 768p；全参数：9 图 + 3 视频 + 3 音频 + 首尾帧）</td></tr>
 <tr><td><code>sdj-2.0</code> / <code>sdj-2.5</code> / <code>-fast</code> / <code>-mini</code> / <code>-flash</code></td><td>按出片秒数；1080P / 4K 带参考视频按出片 + 参考片秒数</td><td><code>resolution</code> 选档：sdj-2.0 480P ¥0.231、720P ¥0.497、1080P ¥1.239、4K ¥2.527；sdj-2.5 480P ¥0.336、720P ¥0.756、1080P ¥1.871（暂不开放 4K）；fast 480P ¥0.186、720P ¥0.400；mini 480P ¥0.116、720P ¥0.248；flash 480P ¥0.221、720P ¥0.497 / 秒（不传按 480P 计）。<b>参考视频</b>：480P / 720P 不加价；1080P / 4K 带参考视频按参考视频价（sdj-2.0 为 ¥1.012 / ¥2.640，sdj-2.5 为 ¥1.738，参考片秒数一起计）</td></tr>
 <tr><td><code>sd-2.5-条</code> / <code>sd-2.5-flash-720p-条</code>（按条档）</td><td>按成功生成条数</td><td>一口价 ¥6 / ¥5 每条；时长不影响价格（flash 固定 720P、1–30 秒任选），失败不扣费</td></tr>
+<tr><td><code>kling-4.5-preview</code></td><td>按实际输出秒数 × 分辨率档</td><td>480P ¥0.288、1080P ¥0.720 / 秒（<code>resolution</code> 不传按 480P 计；时长 4–45 秒，不传按 5 秒）</td></tr>
 <tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
 <tr><td><code>happywan</code>（全能参考）</td><td>按实际计费秒数（输出视频 + 输入参考视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒（<code>resolution</code> 不传按 720P 计）</td></tr>
 <tr><td>Grok 按次档（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td>按成功生成次数</td><td>一口价 ¥0.8 / ¥1 / ¥1.2 每次（对应 0.8r / 1r / 1.2r）；失败不扣费，时长 6 / 10 / 15 秒任选不影响价格</td></tr>
