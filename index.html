@@ -170,7 +170,7 @@ footer p{margin:.3em 0}
 <h1>会打字，就能做视频和图片。</h1>
 <p class="lead">你只需要三步：拿到令牌 → 发一句话描述想要的画面 → 等一两分钟下载成品视频。想生成图片更简单，发一段描述直接出图。不用安装任何软件，写文字、传图片链接就行。</p>
 <div class="pills">
-<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / 2.6 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5.5 / ¥6.5 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span><span class="pill"><i></i>seed-tts-3.0 · 文字转语音 · 按千字</span>
+<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / 2.6 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5.5 / ¥6.5 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span><span class="pill"><i></i>seed-tts-3.0 · 文字转语音 · 按千字</span>
 </div></div>
 <div class="card base"><h3>API BASE URL</h3>
 <div class="urlbox"><code>https://ai.939593.xyz/v1</code><button class="copy-inline" onclick="copyText(this,'https://ai.939593.xyz/v1')">复制</button></div>
@@ -258,15 +258,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="mcard" id="MiniMax-H3"><h4><code>MiniMax-H3</code>（官）<span class="tag sec">按秒</span></h4>
 <p class="price">¥0.30 / 0.40 每秒</p>
 <p>官方通道。全参数旗舰：文生 / 图生 / 首尾帧 / 参考视频 / 参考音频（9 图 + 3 视频 + 3 音频，首尾帧单独使用）；<code>resolution</code> 选 768p / 2k（缺省 768p），768P ¥0.30/秒、2K ¥0.40/秒，画幅用 <code>aspect_ratio</code>。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
-<div class="mcard" id="grok-imagine-video"><h4><code>grok-imagine-video</code><span class="tag per">按次</span></h4>
-<p class="price">¥0.8 / 次</p>
-<p>Grok 想象视频·标准版：文生、图生（首帧图）；6 / 10 / 15 秒，16:9 / 9:16，固定 720P，一口价。不支持参考视频。</p></div>
-<div class="mcard" id="grok-imagine-video-1.5-fast"><h4><code>grok-imagine-video-1.5-fast</code><span class="tag per">按次</span></h4>
-<p class="price">¥1 / 次</p>
-<p>Grok 1.5 Fast：文生视频 + 首帧多图参考（最多 7 张）；6 / 10 / 15 秒，16:9 / 9:16，固定 720P。</p></div>
-<div class="mcard" id="grok-imagine-video-1.5-preview"><h4><code>grok-imagine-video-1.5-preview</code><span class="tag per">按次</span></h4>
-<p class="price">¥1.2 / 次</p>
-<p>Grok 最新 1.5 旗舰：只支持图生视频（必传首帧图）；提示词 4096 字符内、中文一千字内，超长自动截断。</p></div>
 </div>
 <h3 id="minimax-h3-table">MiniMax H3 系列 · 按秒档（做几秒付几秒）</h3>
 <table><tr><th>模型</th><th>计费</th><th>时长上限</th><th>分辨率</th><th>参考素材字段</th></tr>
@@ -313,15 +304,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="note warn"><b>!</b><span><b>参考视频也收费</b>：计费秒数 = 输出视频秒数 + 参考视频秒数，按同一档位单价结算（例如 720P 输出 5 秒 + 参考 5 秒 = 10 秒 × ¥0.30 = ¥3.00）。失败全额退款。</span></div>
 <div class="endpoint"><span class="m">POST</span>/v1/videos · 示例：happywan 带参考视频</div>
 <pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "happywan",<br>    "prompt": "参考视频 1 的人物形象与运镜风格，拍摄人物在海边奔跑",<br>    "seconds": 5,<br>    "resolution": "720p",<br>    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]<br>  }'</code></pre>
-<h3 id="grok-percall">Grok 系列（xAI）· 按次档（一口价，失败不扣费）</h3>
-<table><tr><th>模型</th><th>价格 / 次</th><th>时长 / 画幅 / 清晰度</th><th>生成模式与素材</th></tr>
-<tr><td><code>grok-imagine-video</code></td><td>¥0.80</td><td>6 / 10 / 15 秒 · 16:9 / 9:16 · 固定 720P</td><td>文生视频；图生视频（首帧图 <code>image_url</code>）；不支持参考视频</td></tr>
-<tr><td><code>grok-imagine-video-1.5-fast</code></td><td>¥1.00</td><td>6 / 10 / 15 秒 · 16:9 / 9:16 · 固定 720P</td><td>文生视频 + 首帧多图参考（<code>image_urls</code>，最多 7 张）</td></tr>
-<tr><td><code>grok-imagine-video-1.5-preview</code></td><td>¥1.20</td><td>6 / 10 / 15 秒 · 16:9 / 9:16 · 固定 720P</td><td>只支持图生视频：<code>image_url</code> 必传；提示词 4096 字符内（中文一千字内），超长自动截断</td></tr>
-</table>
-<p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px">字段与全站公共参数一致：<code>prompt</code>（必填）、<code>duration</code>（也接受 <code>seconds</code>）、<code>aspect_ratio</code>（也接受 <code>ratio</code>，16:9 / 9:16）；分辨率固定 720P 无需填写。成品下载走 <code>GET /v1/videos/{task_id}/content</code>。</p>
-<div class="endpoint"><span class="m">POST</span>/v1/videos · 示例：grok-imagine-video 文生视频</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "grok-imagine-video",<br>    "prompt": "夜晚的城市天台，一只柯基戴着耳机随音乐点头，霓虹闪烁，电影感运镜",<br>    "duration": 6,<br>    "aspect_ratio": "16:9"<br>  }'</code></pre>
 </section>
 
 <section id="create"><div class="eyebrow">CREATE VIDEO</div><h2>创建视频任务</h2>
@@ -342,7 +324,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_videos</code>: string[]</td><td>参考视频直链数组（≤3 段），AI 沿用其人物与运镜；兼容 <code>videos</code> / <code>video_urls</code>，单段也可用 <code>reference_video</code> / <code>video_url</code>（image 款仅收参考图，不收视频 / 音频）。</td></tr>
 <tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_audios</code>: string[]</td><td>参考音频直链数组（≤3 段），AI 沿用其音色与节奏；兼容 <code>audios</code> / <code>audio_urls</code>，单段也可用 <code>audio</code> / <code>audio_url</code>。</td></tr>
 <tr><td>H3 系列（720p / 官方 MiniMax-H3）</td><td><code>first_frame</code> / <code>last_frame</code>: string</td><td>首尾帧直链（也接受 <code>first_image</code> / <code>last_image</code>），尾帧可不传：画面从首帧开始、到尾帧结束。首尾帧须单独使用，不与参考图 / 视频 / 音频混用；此模式下画幅跟随首帧图，无需再传 <code>aspect_ratio</code>。</td></tr>
-<tr><td>Grok 系列（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td><code>image_url</code>（首帧图）/ <code>image_urls</code>（多图 ≤7，fast）</td><td>全系不支持参考视频；preview 仅图生（<code>image_url</code> 必传）；素材传公网 URL。</td></tr>
 <tr><td><code>happywan</code></td><td><code>input_reference</code>（参考图 ≤50）/ <code>reference_videos</code>（≤10 段）/ <code>reference_audios</code>（≤10 段）/ <code>first_frame</code> + <code>last_frame</code></td><td>全能参考：图 / 视频 / 音频可混用；首尾帧须单独使用，不与参考素材混用；参考视频秒数计入费用。</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>给图片/音频素材的规矩只有一条：必须是一个「任何人点开这个网址都能看到」的公开链接。只存在你自己电脑里的文件、需要登录才能看的链接都不行。没有直链？用 <a href="https://h3file.939593.xyz" target="_blank">素材上传服务</a>传一下就能拿到（12 小时有效）。放心，素材打不开导致失败的任务不会收你的钱。</span></div>
@@ -372,7 +353,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td>参考图片</td><td><code>input_reference</code>（数组）</td><td><code>minimax-h3-image</code> / <code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方），H3 系 ≤9 张；<code>happywan</code> ≤50 张</td></tr>
 <tr><td>参考音频</td><td><code>reference_audios</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>happywan</code> ≤10 段</td></tr>
 <tr><td>首尾帧</td><td><code>first_frame</code> + <code>last_frame</code>（尾帧可不传）</td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）/ <code>happywan</code>；须单独使用，不与参考图 / 视频 / 音频混用</td></tr>
-<tr><td>Grok 首帧图 / 参考图</td><td><code>image_url</code> / <code>image_urls</code></td><td>Grok 系列按次档（preview 必传 <code>image_url</code>；不支持参考视频）</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>素材直链的规矩：必须是公网可访问的链接。没有自己的图床/网盘直链？用上面第 1 步的上传服务就行，12 小时有效期内提交任务足够了。</span></div>
 </section>
@@ -498,7 +478,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <p>查询返回 OpenAI 风格的 video 对象：</p>
 <pre><code>{<br>  "id": "cgo...task_id",<br>  "object": "video",<br>  "model": "minimax-h3-720p",<br>  "status": "in_progress",   // queued | in_progress | completed | failed<br>  "progress": 50,<br>  "created_at": 1757136000,<br>  "completed_at": 1757136123,<br>  "error": null              // 失败时为 {"message": "...", "code": "task_failed"}<br>}</code></pre>
 <div class="note ok"><b>✓</b><span><b>官链</b>：<code>wan3.0-video</code>（官转）完成后，上面的查询响应会<b>直接带上官方成品直链</b>（<code>url</code> / <code>video_url</code> / <code>download_url</code>，约 24 小时有效），可直接下载。</span></div>
-<div class="note warn"><b>!</b><span>其它模型（H3 / sdj / happywan / Grok 等）的查询响应不保证带直链：取成品请走下面的 <code>/content</code> 下载接口，带上你的令牌即可，这样你的视频不会被别人偷拿。</span></div>
+<div class="note warn"><b>!</b><span>其它模型（H3 / sdj / happywan 等）的查询响应不保证带直链：取成品请走下面的 <code>/content</code> 下载接口，带上你的令牌即可，这样你的视频不会被别人偷拿。</span></div>
 <pre><code>{<br>  "id": "task_xxx",<br>  "object": "video",<br>  "model": "wan3.0-video",<br>  "status": "completed",<br>  "progress": 100,<br>  "url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",<br>  "video_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",<br>  "download_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=..."<br>}</code></pre>
 <h3 id="download">下载成品</h3>
 <div class="endpoint"><span class="m">GET</span>/v1/videos/{task_id}/content</div>
@@ -517,7 +497,6 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>kling-4.5-preview</code></td><td>按实际输出秒数 × 分辨率档</td><td>480P ¥0.288、1080P ¥0.720 / 秒（<code>resolution</code> 不传按 480P 计；时长 4–45 秒，不传按 5 秒）</td></tr>
 <tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
 <tr><td><code>happywan</code>（全能参考）</td><td>按实际计费秒数（输出视频 + 输入参考视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒（<code>resolution</code> 不传按 720P 计）</td></tr>
-<tr><td>Grok 按次档（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td>按成功生成次数</td><td>一口价 ¥0.8 / ¥1 / ¥1.2 每次（对应 0.8r / 1r / 1.2r）；失败不扣费，时长 6 / 10 / 15 秒任选不影响价格</td></tr>
 <tr><td>GPT Image 系列（<code>gpt-image-2</code> / <code>-high</code> / <code>2.5-flare</code> / <code>2.5-sunburst</code>）</td><td>按成功张数</td><td>¥0.10 / 张（n 为张数，失败不扣费）</td></tr>
 <tr><td><code>seed-tts-3.0</code>（语音合成）</td><td>按 <code>prompt</code> 字符数向上取整到千字</td><td>¥0.975 / 千字（1～1000 字按 1 千字计，单次最多 1 万字）；与音频时长无关，失败全额退</td></tr>
 </table>
