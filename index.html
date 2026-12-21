@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="天才第一步 视频/生图 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image）开发者文档">
-<title>视频与生图 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image）· 天才第一步</title>
+<meta name="description" content="天才第一步 视频/生图/语音合成 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image + seed-tts-3.0）开发者文档">
+<title>视频、生图与语音合成 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image + seed-tts-3.0）· 天才第一步</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%2318E299'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +160,7 @@ footer p{margin:.3em 0}
 </style></head><body>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span class="logo">▶</span><span><b>天才第一步 · 开发者文档</b><small>视频 / 生图 API（sdj + HappyWan + MiniMax H3 + GPT Image）</small></span></a>
-<nav class="nav"><a href="#quickstart">快速开始</a><a href="#auth">认证</a><a href="#models">模型</a><a href="#create">创建任务</a><a href="#refvideo">参考素材</a><a href="#query">查询与下载</a><a href="#images">生图</a><a href="#billing">计费</a><a href="#faq">常见问题</a><a href="#errors">错误处理</a></nav>
+<nav class="nav"><a href="#quickstart">快速开始</a><a href="#auth">认证</a><a href="#models">模型</a><a href="#create">创建任务</a><a href="#refvideo">参考素材</a><a href="#query">查询与下载</a><a href="#images">生图</a><a href="#tts">语音合成</a><a href="#billing">计费</a><a href="#faq">常见问题</a><a href="#errors">错误处理</a></nav>
 <div class="actions"><button class="action" id="theme" onclick="toggleTheme()">深色</button></div>
 </div></header>
 
@@ -170,7 +170,7 @@ footer p{margin:.3em 0}
 <h1>会打字，就能做视频和图片。</h1>
 <p class="lead">你只需要三步：拿到令牌 → 发一句话描述想要的画面 → 等一两分钟下载成品视频。想生成图片更简单，发一段描述直接出图。不用安装任何软件，写文字、传图片链接就行。</p>
 <div class="pills">
-<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / 2.6 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5.5 / ¥6.5 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span>
+<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / 2.6 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5.5 / ¥6.5 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>grok 视频 · 按次</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span><span class="pill"><i></i>seed-tts-3.0 · 文字转语音 · 按千字</span>
 </div></div>
 <div class="card base"><h3>API BASE URL</h3>
 <div class="urlbox"><code>https://ai.939593.xyz/v1</code><button class="copy-inline" onclick="copyText(this,'https://ai.939593.xyz/v1')">复制</button></div>
@@ -402,6 +402,89 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <div class="note ok"><b>✓</b><span>结果一次给两种格式：<code>url</code> 是个现成链接，浏览器打开就能看图、右键另存；<code>b64_json</code> 是图片内容本身（给程序用的）。生成失败不扣费；价格以网站「模型广场」为准。</span></div>
 </section>
 
+
+<section id="tts"><div class="eyebrow">TEXT TO SPEECH</div><h2>语音合成 API（seed-tts-3.0 · 异步任务）</h2>
+<p>把一段文字变成指定音色的语音，和做视频一样是「下单 → 等一会儿 → 取成品」：提交文本和音色拿任务编号 → 隔几秒查一次 → 状态变成 completed 后，用返回的本站直链把 MP3 下载回来。每次请求生成一条音频，单次最多 1 万字。令牌要放在已开通这个模型的分组里（在网站「模型广场」里看该模型挂的分组标签）。</p>
+<table><tr><th>用途</th><th>方法与路径</th><th>说明</th></tr>
+<tr><td>创建音频任务</td><td><code>POST /v1/audio/generations</code></td><td>提交要合成的文本与音色，返回 <code>task_id</code></td></tr>
+<tr><td>查询任务状态</td><td><code>GET /v1/audio/tasks/{task_id}</code></td><td>轮询进度；完成后 <code>result.audios[0].url</code> 就是音频直链，带时长</td></tr>
+</table>
+<div class="endpoint"><span class="m">POST</span>/v1/audio/generations · 创建音频任务</div>
+<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/audio/generations <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "seed-tts-3.0",<br>    "voice_id": "6954271730848240136",<br>    "prompt": "大家好，欢迎体验语音合成服务。"<br>  }'</code></pre>
+<pre><code>// 创建成功（HTTP 200）<br>{<br>  "code": 200,<br>  "data": [<br>    { "status": "submitted", "task_id": "task_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" }<br>  ]<br>}</code></pre>
+<h3 id="tts-params">请求参数</h3>
+<table><tr><th>字段</th><th>类型</th><th>说明</th></tr>
+<tr><td><code>model</code></td><td>string</td><td>必填。固定填 <code>seed-tts-3.0</code>（大小写不敏感）。</td></tr>
+<tr><td><code>prompt</code></td><td>string</td><td>必填。要合成的文本，1～10,000 个字符（标点、空格、换行都算）。</td></tr>
+<tr><td><code>voice_id</code></td><td>string</td><td>必填。音色 ID，见下方音色列表。</td></tr>
+</table>
+<div class="note warn"><b>!</b><span>这个模型<b>不支持</b> <code>scenario</code> 和任何参考素材字段（<code>image_urls</code> / <code>audio_urls</code> / <code>video_urls</code>），传了直接报 400、不扣费。也不提供回调（<code>callback_url</code>），请用轮询拿结果。</span></div>
+<h3 id="tts-query">查询任务</h3>
+<div class="endpoint"><span class="m">GET</span>/v1/audio/tasks/{task_id}</div>
+<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/audio/tasks/{task_id} <br>  -H "Authorization: Bearer sk-你的令牌"</code></pre>
+<table><tr><th><code>data.status</code></th><th>含义</th></tr>
+<tr><td><code>pending</code></td><td>排队中</td></tr>
+<tr><td><code>processing</code></td><td>合成中或转存中（转存期间进度停在 95）</td></tr>
+<tr><td><b style="color:var(--ok)">completed</b></td><td>做好了：<code>result.audios[0].url</code> 取音频直链，<code>duration</code> 是秒数</td></tr>
+<tr><td><b style="color:var(--bad)">failed</b></td><td>失败，原因见 <code>error.message</code>；冻结额度已自动退回</td></tr>
+</table>
+<pre><code>// 完成后的查询响应（HTTP 200）<br>{<br>  "code": 200,<br>  "data": {<br>    "id": "task_xxx",<br>    "task_id": "task_xxx",<br>    "model": "seed-tts-3.0",<br>    "status": "completed",<br>    "progress": 100,<br>    "created": 1797865813,<br>    "completed_at": 1797865829,<br>    "result": {<br>      "audios": [<br>        { "url": "https://ai.939593.xyz/v1/tasks/task_xxx/artifacts/audio/content?access=...", "duration": 3.5 }<br>      ]<br>    },<br>    "usage": {<br>      "prompt_characters": 15,<br>      "billable_thousand_characters": 1,<br>      "output_audio_duration": 3.5,<br>      "audio_count": 1<br>    }<br>  }<br>}</code></pre>
+<div class="note ok"><b>✓</b><span><code>audios[0].url</code> 是本站的签名直链，<b>不用带令牌</b>就能下载（<code>curl -o a.mp3 "该地址"</code>），拿到手就是普通 MP3。链接是签过名的，别公开发到群里；重复查询和重复下载都不额外收钱。一般 20～40 秒出结果，建议每 3～5 秒查一次。</span></div>
+<h3 id="tts-voices">音色列表（共 50 个，<code>voice_id</code> 直接复制）</h3>
+<table><tr><th>音色名称</th><th>voice_id</th><th>性别</th><th>年龄</th><th>语言</th><th>风格</th></tr>
+<tr><td>动漫海绵</td><td><code>6954271730848240136</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>天津小哥</td><td><code>7023305056589976095</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>黛玉</td><td><code>7203252693555483196</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>台湾男生</td><td><code>7200262470802346557</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>懒小羊</td><td><code>7236944067072889405</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>猴哥</td><td><code>7236944659547689531</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>活泼女声</td><td><code>7366933865698431515</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>开朗学长</td><td><code>7382879228393427493</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>紫薇</td><td><code>7281175385486660155</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>华妃</td><td><code>7360900412167164470</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>妩媚女声</td><td><code>7459778019725414962</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>活泼女孩</td><td><code>7462472428438950452</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>生动解说</td><td><code>7592679314714268186</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>精品有声书</td><td><code>7592679474223649318</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>桃花庵主</td><td><code>7595496872207192627</code></td><td>男</td><td>中年</td><td>中文方言</td><td>情景演绎</td></tr>
+<tr><td>猪猪侠</td><td><code>7595864865109971499</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>灵动女声</td><td><code>7595874585833116170</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
+<tr><td>苏感低音</td><td><code>7595864590013960747</code></td><td>男</td><td>中年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>乌萨七</td><td><code>7595864815097090566</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>唐僧</td><td><code>7595864466315547142</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>厚实男声</td><td><code>7595864918235025961</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>阳光美眉</td><td><code>7595864529204941348</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>和蔼奶奶</td><td><code>7595874438051009050</code></td><td>女</td><td>老年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>派星星</td><td><code>7595861679376699931</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>佩奇猪</td><td><code>7595861557599277618</code></td><td>女</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>萌娃百科</td><td><code>7595860804197421594</code></td><td>男</td><td>幼儿</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>磁性男主播</td><td><code>7595862660667675178</code></td><td>男</td><td>青年</td><td>中文方言</td><td>广告口播</td></tr>
+<tr><td>清醒语录</td><td><code>7595863083214443014</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
+<tr><td>甜美软妹</td><td><code>7595864041617101353</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>小八酱</td><td><code>7595864734746808895</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>如来</td><td><code>7595860952910664219</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>天津小哥</td><td><code>7595861929160086062</code></td><td>男</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
+<tr><td>沉稳解说Pro</td><td><code>7595864320450236969</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>文静学姐</td><td><code>7595864392411910710</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>做作夹子音</td><td><code>7595860655865860658</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>暖心学姐</td><td><code>7595863981525307945</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>雄厚配音</td><td><code>7595863434084749830</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>猴哥</td><td><code>7595861617552658970</code></td><td>男</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>端庄女声</td><td><code>7595863846460330550</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>开朗学长</td><td><code>7595864247540650539</code></td><td>男</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>熊爸爸讲故事</td><td><code>7595862889072693802</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>皇上</td><td><code>7595861870636962350</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
+<tr><td>奶萌男宝</td><td><code>7595863496596656659</code></td><td>男</td><td>少年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>调皮公主</td><td><code>7595864107316679222</code></td><td>女</td><td>少年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>温柔女声</td><td><code>7595874500562915867</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
+<tr><td>流畅女声</td><td><code>7595863207604916772</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
+<tr><td>活泼女孩</td><td><code>7595874379712434715</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
+<tr><td>春日部姐姐</td><td><code>7595860875005661747</code></td><td>女</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
+<tr><td>台湾腔甜妹</td><td><code>7595862579407229467</code></td><td>女</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
+<tr><td>知性熟女</td><td><code>7595863924013011498</code></td><td>女</td><td>中年</td><td>普通话</td><td>广告口播</td></tr>
+</table>
+</section>
+
 <section id="query"><div class="eyebrow">TASK LIFECYCLE</div><h2>查询任务与下载</h2>
 <p>像查快递一样：隔几秒查一次（别狂刷），看到「completed」就能取件了。任务有四种状态：</p>
 <div class="states">
@@ -436,6 +519,7 @@ print("saved", task_id + ".mp4")</code></pre></div>
 <tr><td><code>happywan</code>（全能参考）</td><td>按实际计费秒数（输出视频 + 输入参考视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒（<code>resolution</code> 不传按 720P 计）</td></tr>
 <tr><td>Grok 按次档（<code>grok-imagine-video</code> / <code>-1.5-fast</code> / <code>-1.5-preview</code>）</td><td>按成功生成次数</td><td>一口价 ¥0.8 / ¥1 / ¥1.2 每次（对应 0.8r / 1r / 1.2r）；失败不扣费，时长 6 / 10 / 15 秒任选不影响价格</td></tr>
 <tr><td>GPT Image 系列（<code>gpt-image-2</code> / <code>-high</code> / <code>2.5-flare</code> / <code>2.5-sunburst</code>）</td><td>按成功张数</td><td>¥0.10 / 张（n 为张数，失败不扣费）</td></tr>
+<tr><td><code>seed-tts-3.0</code>（语音合成）</td><td>按 <code>prompt</code> 字符数向上取整到千字</td><td>¥0.975 / 千字（1～1000 字按 1 千字计，单次最多 1 万字）；与音频时长无关，失败全额退</td></tr>
 </table>
 <div class="note ok"><b>✓</b><span>放心付：只有真正拿到成品才扣钱。参数填错、任务翻车、没出片，冻结的额度都会自动退回来，失败不收一分钱。</span></div>
 <div class="note"><b>i</b><span>扣费像酒店预授权：下单时先按你的要求冻一笔预估费用，成品出来后按实际时长和清晰度多退少补。不同会员分组价格可能不同，以「模型广场」显示为准。</span></div>
@@ -492,7 +576,7 @@ npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill '*'</code></pre>
 </main>
 
 <footer><div class="wrap">
-<p>天才第一步 · 视频生成与生图服务文档（MiniMax H3 / sdj / GPT Image）</p>
+<p>天才第一步 · 视频生成、生图与语音合成服务文档（MiniMax H3 / sdj / GPT Image / seed-tts-3.0）</p>
 <p>价格与可用模型以站内模型广场实时配置为准 · 反馈时请提供时间、模型、任务 ID 与错误码，不要发送 API 令牌</p>
 </div></footer>
 
