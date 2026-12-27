@@ -1,202 +1,188 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="天才第一步 视频/生图/语音合成 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image + seed-tts-3.0）开发者文档">
-<title>视频、生图与语音合成 API（sdj + HappyWan + Wan 3.0 + MiniMax H3 + GPT Image + seed-tts-3.0）· 天才第一步</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%2318E299'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --sans:Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --bg:#ffffff;--card:#ffffff;--soft:#f5f5f5;--soft2:#fafafa;
-  --ink:#0d0d0d;--secondary:#333333;--muted:#666666;--faint:#888888;
-  --line:rgba(0,0,0,.05);--line2:rgba(0,0,0,.08);
-  --brand:#18E299;--brandlight:#d4fae8;--branddeep:#0fa76e;
-  --ok:#0fa76e;--okbg:rgba(24,226,153,.12);
-  --warn:#c37d0d;--warnbg:rgba(195,125,13,.08);
-  --bad:#d45656;--blue:#3772cf;--bluebg:rgba(55,114,207,.10);
-  --code:#0d0d0d;--codeink:#d5d5d5;
-  --shadow:rgba(0,0,0,.03) 0 2px 4px;--btnshadow:rgba(0,0,0,.06) 0 1px 2px;
-}
-html.dark{
-  --bg:#0d0d0d;--card:#141414;--soft:#1e1e1e;--soft2:#191919;
-  --ink:#ededed;--secondary:#cfcfcf;--muted:#a0a0a0;--faint:#7a7a7a;
-  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
-  --brandlight:rgba(24,226,153,.15);--branddeep:#18E299;
-  --ok:#18E299;--okbg:rgba(24,226,153,.12);
-  --warn:#e2a94f;--warnbg:rgba(226,169,79,.10);
-  --bad:#ef7b7b;--blue:#7ba7ec;--bluebg:rgba(123,167,236,.12);
-  --code:#141414;--codeink:#d5d5d5;
-  --shadow:rgba(0,0,0,.4) 0 2px 4px;--btnshadow:rgba(0,0,0,.4) 0 1px 2px;
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);transition:background .2s,color .2s;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 25%,transparent);text-underline-offset:3px}
-a:hover{color:var(--branddeep);text-decoration-color:var(--brand)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
-button{font:inherit;cursor:pointer}
-::selection{background:var(--brandlight);color:#0d0d0d}
-.wrap{width:min(1200px,calc(100% - 48px));margin:auto}
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="天才第一步 视频、生图与语音合成 API 开发者文档：MiniMax H3、sdj 2.0/2.5/2.6、HappyWan、Wan 3.0、Kling 4.5、GPT Image 2/2.6、豆包 Seedream 5.5 与 Seed-TTS 3.0。">
+  <title>视频、生图与语音合成 API · 天才第一步开发者文档</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%2318E299'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
 
-/* ---------- Header ---------- */
-header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar{height:64px;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;min-width:210px;color:var(--ink);text-decoration:none}
-.brand:hover{color:var(--ink);text-decoration:none}
-.logo{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--brand);font-size:12px;font-weight:600}
-.brand b{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em}
-.brand small{display:block;color:var(--muted);font-size:11px;line-height:1.3;font-weight:400}
-.nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
-.nav a{padding:5px 10px;border-radius:8px;color:var(--secondary);font-size:13.5px;font-weight:500;text-decoration:none}
-.nav a:hover{color:var(--brand);text-decoration:none}
-.actions{display:flex;gap:8px;align-items:center}
-.action{padding:5px 14px;border:1px solid var(--line2);border-radius:9999px;background:var(--card);color:var(--ink);font-size:13px;font-weight:500;box-shadow:var(--btnshadow)}
-.action:hover{opacity:.85}
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-logo" aria-hidden="true">▶</span>
+        <span>
+          <span class="brand-title">天才第一步 · 开发者文档</span>
+          <span class="brand-sub">视频、生图与语音合成 API</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#quickstart">快速开始</a>
+        <a href="#models">模型与价格</a>
+        <a href="#create">视频接口</a>
+        <a href="#images">生图接口</a>
+        <a href="#tts">语音合成</a>
+      </nav>
+      <div class="header-actions">
+        <a class="pill-btn canvas-link" href="https://canvas.939593.xyz" target="_blank" rel="noopener">无限画布</a>
+        <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换深浅色主题">深色</button>
+        <button type="button" class="pill-btn menu-btn" id="menu-open" aria-label="打开文档目录" aria-expanded="false">目录</button>
+      </div>
+    </div>
+  </header>
 
-/* ---------- Hero ---------- */
-.hero{position:relative;padding:88px 0 64px;border-bottom:1px solid var(--line);text-align:center;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.hero:before{width:960px;height:560px;left:50%;top:-340px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,226,153,.16),transparent 72%)}
-.hero:after{width:680px;height:440px;left:50%;top:-280px;transform:translateX(-56%);background:radial-gradient(closest-side,rgba(212,250,232,.7),transparent 70%)}
-html.dark .hero:after{background:radial-gradient(closest-side,rgba(24,226,153,.07),transparent 70%)}
-.hero>*{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:32px;max-width:760px;margin:0 auto}
-.eyebrow{display:inline-block;padding:4px 12px;border-radius:9999px;background:var(--brandlight);color:var(--branddeep);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.6px;text-transform:uppercase}
-h1{font-size:clamp(38px,5.5vw,60px);font-weight:600;line-height:1.12;letter-spacing:-.024em;margin:18px 0 16px}
-.hero p.lead{color:var(--muted);font-size:18px;line-height:1.6;max-width:640px;margin:0 auto}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;justify-content:center}
-.pill{padding:5px 12px;border:1px solid var(--line);border-radius:9999px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:500;box-shadow:var(--shadow)}
-.pill i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--brand)}
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="mobile-drawer" aria-label="移动端文档目录">
+    <div class="drawer-head">
+      <b>文档目录</b>
+      <button type="button" class="pill-btn" id="menu-close" aria-label="关闭文档目录">关闭</button>
+    </div>
+    <div id="drawer-nav"></div>
+  </aside>
 
-/* ---------- Cards & steps ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
-.card.base{max-width:640px;margin:0 auto;text-align:left;border-radius:24px;padding:28px 32px}
-.base h3{margin:0 0 12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-.base .urlbox{display:flex;gap:10px;align-items:center;background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-family:var(--mono);font-size:13.5px;word-break:break-all}
-.base .urlbox code{flex:1;color:var(--branddeep);font-weight:600}
-.copy-inline{flex:none;padding:4px 14px;border:1px solid var(--line2);border-radius:9999px;background:var(--card);color:var(--ink);font-size:12px;font-weight:500}
-.copy-inline:hover{opacity:.85}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:border-color .15s}
-.step:hover{border-color:var(--line2)}
-.step em{font-style:normal;font-family:var(--mono);font-weight:500;color:var(--branddeep);font-size:12px;letter-spacing:.6px}
-.step b{display:block;margin:10px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em}
-.step span{color:var(--muted);font-size:14px}
+  <div class="shell" id="top">
+    <nav class="toc-rail" id="toc-rail" aria-label="章节目录">
+      <div class="toc-group">
+        <p class="toc-group-title">起步</p>
+        <ul class="toc-list">
+          <li><a href="#quickstart">快速开始</a></li>
+          <li><a href="#auth">认证与令牌</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <p class="toc-group-title">模型与选型</p>
+        <ul class="toc-list">
+          <li><a href="#models">视频模型目录</a></li>
+          <li><a href="#calculator">费用速算器</a></li>
+          <li><a href="#billing">全站计费汇总</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <p class="toc-group-title">视频生成</p>
+        <ul class="toc-list">
+          <li><a href="#create">创建视频任务</a></li>
+          <li><a href="#refvideo">参考素材全流程</a></li>
+          <li><a href="#query">查询任务与下载</a></li>
+          <li><a href="#h3-skill">H3 提示词助手</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <p class="toc-group-title">生图与语音</p>
+        <ul class="toc-list">
+          <li><a href="#images">生图 API</a></li>
+          <li><a href="#seedream">豆包 Seedream 5.5</a></li>
+          <li><a href="#tts">语音合成 API</a></li>
+          <li><a href="#tts-voices">50 种音色查询</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <p class="toc-group-title">帮助与排错</p>
+        <ul class="toc-list">
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#errors">错误处理</a></li>
+        </ul>
+      </div>
+    </nav>
 
-/* ---------- Sections & typography ---------- */
-section{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-section .eyebrow{margin-bottom:6px}
-h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:10px 0 18px}
-h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:32px 0 10px}
-p{margin:.6em 0;color:var(--secondary)}
-.lead{color:var(--muted)}
+    <main class="doc-main" id="main-content">
+      <div class="hero">
+        <h1>一套接口，覆盖视频、生图与语音。</h1>
+        <p class="lead hero-lead">统一 OpenAI 风格调用方式：拿一把 <code>sk-</code> 令牌即可接入 15 款视频模型、GPT Image 与豆包 Seedream 5.5 生图、以及 Seed-TTS 3.0 语音合成。只有拿到成品才扣费，任务失败全额退回。</p>
+        <div class="hero-chips">
+          <a class="hero-chip" href="#models">15 款视频模型</a>
+          <a class="hero-chip" href="#images">7 款生图模型</a>
+          <a class="hero-chip" href="#tts">50 种语音音色</a>
+          <a class="hero-chip" href="https://canvas.939593.xyz" target="_blank" rel="noopener">零代码用无限画布 ↗</a>
+        </div>
 
-/* ---------- Notes ---------- */
-.note{display:flex;gap:10px;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;border:1px solid var(--line);background:var(--soft2)}
-.note b{flex:none;font-weight:600}
-.note.ok{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
-.note.warn{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+        <div class="base-card">
+          <div class="base-card-head">
+            <span class="base-label">API Base URL</span>
+            <span class="base-hint">所有视频、生图、语音接口共用</span>
+          </div>
+          <div class="url-rows">
+            <div class="url-box">
+              <span class="url-tag">主入口</span>
+              <code>https://ai.939593.xyz/v1</code>
+              <button type="button" class="copy-inline" data-copy="https://ai.939593.xyz/v1">复制</button>
+            </div>
+            <div class="url-box">
+              <span class="url-tag alt">备用</span>
+              <code>https://cdn-ai.939593.xyz/v1</code>
+              <button type="button" class="copy-inline" data-copy="https://cdn-ai.939593.xyz/v1">复制</button>
+            </div>
+          </div>
+          <p class="base-foot">不要把本页文档地址或其他服务商域名（如 <code>api.openai.com</code>）拼进请求路径。</p>
+        </div>
 
-/* ---------- Tabs & code ---------- */
-.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
-.tabs button{padding:6px 16px;border:1px solid var(--line2);border-radius:9999px;background:var(--card);color:var(--muted);font-size:13px;font-weight:500}
-.tabs button:hover{color:var(--ink)}
-.tabs button.on{background:var(--ink);border-color:transparent;color:var(--bg);font-weight:500}
-.pane{display:none}.pane.on{display:block}
-pre{position:relative;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:16px;padding:20px 22px;overflow:auto;font-size:13px;line-height:1.7;margin:14px 0;font-family:var(--mono)}
-pre .cm{color:#8b9aa3}
-.copy{position:absolute;top:12px;right:12px;padding:4px 14px;border:0;border-radius:9999px;background:rgba(255,255,255,.08);color:#ededed;font-size:12px;font-weight:500}
-.copy:hover{background:rgba(255,255,255,.16)}
+        <div class="steps-grid">
+          <div class="step-card">
+            <b>创建令牌</b>
+            <p>登录站内在「令牌」页新建一把 <code>sk-</code> 开头的钥匙，选择对应分组（视频 / 生图 / 豆包生图 / 豆包-tts）。</p>
+          </div>
+          <div class="step-card">
+            <b>提交生成请求</b>
+            <p>指定模型名、画面或文本描述与清晰度。生图同步直出结果，视频与语音返回任务编号。</p>
+          </div>
+          <div class="step-card">
+            <b>轮询并取成品</b>
+            <p>异步任务每 5–15 秒查一次进度，状态变为 <code>completed</code> 后即可下载 MP4 或 MP3。</p>
+          </div>
+        </div>
+      </div>
 
-/* ---------- Tables ---------- */
-table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}
-th{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--secondary)}
-tr:last-child td{border-bottom:0}
-td code,p code,li code{background:var(--soft);border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:.88em;color:var(--ink);font-weight:500}
+      <section id="quickstart">
+        <h2>快速开始</h2>
+        <div class="note ok"><span class="note-icon" aria-hidden="true">✓</span><span><b>不想写代码？</b>直接打开 <a href="https://canvas.939593.xyz" target="_blank" rel="noopener">无限画布</a>，网页上拖拽图片、上传视频、输入描述即可出片。</span></div>
+        <p>把示例里的 <code>sk-你的令牌</code> 换成自己的令牌就能直接运行。所有视频模型均统一提交到 <code>POST /v1/videos</code>，无需使用 <code>/v1/videos/generations</code>。</p>
 
-/* ---------- Model cards ---------- */
-.tag{display:inline-block;padding:2px 10px;border-radius:9999px;font-size:12px;font-weight:500;white-space:nowrap}
-.tag.per{background:var(--bluebg);color:var(--blue)}
-.tag.sec{background:var(--okbg);color:var(--ok)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:border-color .15s}
-.mcard:hover{border-color:var(--line2)}
-.mcard h4{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mcard h4 code{font-family:var(--mono);font-size:.9em;font-weight:600;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
-.mcard p{color:var(--muted);font-size:13.5px;margin:.35em 0}
-.mcard .price{font-size:15px;font-weight:600;color:var(--branddeep)}
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="q-h3">cURL · MiniMax-H3 文生视频</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="q-hw">cURL · HappyWan 参考视频</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="q-py">Python · 创建到下载全流程</button>
+          </div>
 
-/* ---------- Endpoint chips ---------- */
-.endpoint{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;font-family:var(--mono);font-size:13px;box-shadow:var(--shadow);margin:12px 0 6px}
-.endpoint .m{font-weight:600;color:var(--bg);background:var(--ink);border-radius:9999px;padding:3px 10px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.states{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
-.state{border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px;background:var(--card);box-shadow:var(--shadow)}
-.state b{display:block;font-family:var(--mono);font-size:13px;font-weight:500}
-.state span{color:var(--muted)}
-*[id]{scroll-margin-top:96px}
-.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;align-items:center}
-.jump b{font-size:12px;font-weight:600;color:var(--branddeep);margin:0 4px 0 10px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
-.jump b:first-child{margin-left:0}
-.jump a{padding:4px 12px;border:1px solid var(--line);border-radius:9999px;background:var(--card);color:var(--muted);font-size:12px;font-family:var(--mono);box-shadow:var(--shadow);text-decoration:none}
-.jump a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+          <div class="tab-panel active" id="q-h3">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MiniMax-H3",
+    "prompt": "海边日落，镜头缓慢向前推进，电影质感",
+    "seconds": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "768p"
+  }'</code></pre></div>
+          </div>
 
-/* ---------- Footer ---------- */
-footer{padding:48px 0 64px;color:var(--muted);font-size:13px;text-align:center}
-footer p{margin:.3em 0}
+          <div class="tab-panel" id="q-hw">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happywan",
+    "prompt": "参考视频 1 的人物形象与运镜风格，拍摄人物在海边奔跑",
+    "seconds": 5,
+    "resolution": "720p",
+    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]
+  }'</code></pre></div>
+          </div>
 
-/* ---------- Responsive ---------- */
-@media(max-width:900px){
-  .wrap{width:calc(100% - 32px)}
-  .hero{padding:56px 0 48px}
-  .hero-grid{gap:24px}
-  .card.base{padding:22px 20px}
-  .steps{grid-template-columns:1fr}
-  .nav{display:none}
-  section{padding:48px 0}
-}
-</style></head><body>
-<header><div class="wrap bar">
-<a class="brand" href="#top"><span class="logo">▶</span><span><b>天才第一步 · 开发者文档</b><small>视频 / 生图 API（sdj + HappyWan + MiniMax H3 + GPT Image）</small></span></a>
-<nav class="nav"><a href="#quickstart">快速开始</a><a href="#auth">认证</a><a href="#models">模型</a><a href="#create">创建任务</a><a href="#refvideo">参考素材</a><a href="#query">查询与下载</a><a href="#images">生图</a><a href="#tts">语音合成</a><a href="#billing">计费</a><a href="#faq">常见问题</a><a href="#errors">错误处理</a></nav>
-<div class="actions"><button class="action" id="theme" onclick="toggleTheme()">深色</button></div>
-</div></header>
-
-<main class="wrap" id="top">
-<div class="hero"><div class="hero-grid"><div>
-<div class="eyebrow">REST API · VIDEO GENERATION</div>
-<h1>会打字，就能做视频和图片。</h1>
-<p class="lead">你只需要三步：拿到令牌 → 发一句话描述想要的画面 → 等一两分钟下载成品视频。想生成图片更简单，发一段描述直接出图。不用安装任何软件，写文字、传图片链接就行。</p>
-<div class="pills">
-<span class="pill"><i></i>sdj · 按秒档（2.0 / 2.5 / 2.6 / fast / mini / flash）</span><span class="pill"><i></i>sdj · 分辨率参数 · 480P–4K</span><span class="pill"><i></i>sd 2.5 按条档 · ¥5.5 / ¥6.5 一条</span><span class="pill"><i></i>kling-4.5-preview · 480P / 1080P 按秒</span><span class="pill"><i></i>happywan · 全能参考 · 4–45 秒</span><span class="pill"><i></i>happywan-prime · Prime 版 · 4–45 秒</span><span class="pill"><i></i>wan3.0-video · 官转 · 返回官链</span><span class="pill"><i></i>MiniMax-H3 · 官方通道</span><span class="pill"><i></i>minimax-h3-image · 多图参考</span><span class="pill"><i></i>minimax-h3-720p · 参考视频</span><span class="pill"><i></i>异步任务 · MP4 直下</span><span class="pill"><i></i>gpt-image-2 · 文生图 / 图生图</span><span class="pill"><i></i>seed-tts-3.0 · 文字转语音 · 按千字</span>
-</div></div>
-<div class="card base"><h3>API BASE URL</h3>
-<div class="urlbox"><code>https://ai.939593.xyz/v1</code><button class="copy-inline" onclick="copyText(this,'https://ai.939593.xyz/v1')">复制</button></div>
-<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">所有视频接口共用此 Base URL。请勿把本页文档地址或其他服务商域名（如 api.openai.com）拼进请求。备用入口 <code>https://cdn-ai.939593.xyz/v1</code>。</p>
-</div></div>
-<div class="steps">
-<div class="step"><em>01</em><b>拿一把「钥匙」</b><span>登录网站，在「令牌」页面点新建，得到一串 sk- 开头的字符，它就是你的钥匙，代替账号密码使用。</span></div>
-<div class="step"><em>02</em><b>下单点「菜」</b><span>告诉系统你想要什么：选一个模型（相当于选厨师），写一句画面描述（想要什么），要几秒、多清晰。系统会回给你一个任务编号。</span></div>
-<div class="step"><em>03</em><b>等出餐，取成品</b><span>视频要做一两分钟。每隔几秒问一次「好了吗」，看到 completed 就是做好了，用任务编号把 MP4 下载回来。</span></div>
-</div></div>
-
-<section id="quickstart"><div class="eyebrow">QUICKSTART</div><h2>快速开始</h2>
-<div class="note ok"><b>✓</b><span><b>完全不想碰代码？</b>用我们的 <a href="https://canvas.939593.xyz" target="_blank">无限画布</a>：网页上拖图、传视频、打字描述，点一下就出片，零代码。</span></div>
-<p>愿意动手调 API 的，就像点外卖：下单（提交任务）→ 等骑手（每隔几秒查一次状态）→ 取餐（下载视频）。下面的例子可以直接复制，把「sk-你的令牌」换成自己的钥匙就能跑。</p>
-<div class="tabs">
-<button class="on" onclick="tab(this,'q-h3')">cURL · H3 文生视频</button>
-<button onclick="tab(this,'q-py')">Python · 全流程</button>
-</div>
-<div class="pane on" id="q-h3"><pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "MiniMax-H3",<br>    "prompt": "海边日落，镜头缓慢向前推进，电影质感",<br>    "seconds": 8,<br>    "aspect_ratio": "16:9",<br>    "resolution": "768p"<br>  }'</code></pre>
-<p style="color:var(--muted);font-size:13px">MiniMax H3 全系工作流同样提交到 <code>POST /v1/videos</code>。本站已统一入口，无需使用 <code>/v1/videos/generations</code> 路径。</p></div>
-<div class="pane" id="q-py"><pre><button class="copy" onclick="copyPre(this)">复制</button><code>import requests, time
+          <div class="tab-panel" id="q-py">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>import time
+import requests
 
 BASE = "https://ai.939593.xyz/v1"
 HEADERS = {"Authorization": "Bearer sk-你的令牌"}
 
-# 1) 创建任务
+# 1. 提交视频任务
 payload = {
     "model": "MiniMax-H3",
     "prompt": "角色从窗边走向镜头，布料和发丝自然运动",
@@ -204,11 +190,11 @@ payload = {
     "aspect_ratio": "16:9",
     "input_reference": ["https://example.com/character.jpg"],
 }
-r = requests.post(f"{BASE}/videos", json=payload, headers=HEADERS, timeout=30)
-r.raise_for_status()
-task_id = r.json()["id"]
+resp = requests.post(f"{BASE}/videos", json=payload, headers=HEADERS, timeout=30)
+resp.raise_for_status()
+task_id = resp.json()["id"]
 
-# 2) 轮询状态（5–15 秒间隔）
+# 2. 轮询状态（每 5–15 秒查一次）
 while True:
     task = requests.get(f"{BASE}/videos/{task_id}", headers=HEADERS, timeout=30).json()
     if task["status"] == "completed":
@@ -217,393 +203,535 @@ while True:
         raise RuntimeError(task.get("error", {}).get("message", "task failed"))
     time.sleep(10)
 
-# 3) 下载成品 MP4
+# 3. 下载成品 MP4
 mp4 = requests.get(f"{BASE}/videos/{task_id}/content", headers=HEADERS, timeout=120)
-open(f"{task_id}.mp4", "wb").write(mp4.content)
-print("saved", task_id + ".mp4")</code></pre></div>
-</section>
+mp4.raise_for_status()
+with open(f"{task_id}.mp4", "wb") as f:
+    f.write(mp4.content)
+print("saved", f"{task_id}.mp4")</code></pre></div>
+          </div>
+        </div>
+      </section>
 
-<section id="auth"><div class="eyebrow">AUTHENTICATION</div><h2>认证与令牌</h2>
-<p>令牌就像家门钥匙：每次请求都带上它（下面这行照抄即可），系统就知道是你来了。令牌在网站「令牌」页面创建。</p>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>Authorization: Bearer sk-你的令牌</code></pre>
-<div class="note warn"><b>!</b><span>钥匙不要外借：别把令牌发给别人、贴到群里或写进公开代码。谁拿到令牌谁就能花你的额度。报 401/403 通常是钥匙问题：忘了带 Bearer 前缀、令牌被禁用，或你的分组没有这个模型。</span></div>
-</section>
+      <section id="auth">
+        <h2>认证与令牌</h2>
+        <p>所有请求通过 HTTP 请求头携带令牌。令牌在站内「令牌」页面创建，请确保令牌所属分组包含要调用的模型（视频类在 <code>视频</code> 组，GPT 生图在 <code>生图</code> 组，豆包 Seedream 在 <code>豆包生图</code> 组，语音合成在 <code>豆包-tts</code> 组）。</p>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>Authorization: Bearer sk-你的令牌</code></pre></div>
+        <div class="note warn"><span class="note-icon" aria-hidden="true">!</span><span>请勿把令牌发到群里、贴进工单或写死在前端代码里。遇到 <code>401 / 403</code> 优先检查是否漏了 <code>Bearer </code> 前缀、令牌是否被禁用，或令牌分组未开通该模型。</span></div>
+      </section>
 
-<section id="models"><div class="eyebrow">MODEL CATALOG</div><h2>模型目录</h2>
-<p>模型就像不同风格的厨师，各管一摊：有的只吃文字描述就能出片，有的要你喂参考图，还有专门让照片开口说话的。带「按次」标签的是一口价（做一条付一次钱）；带「按秒」标签的像打电话计费（做了几秒付几秒的钱）。想直接看某个模型？点下面的名字就能跳过去（也可以把网址里的 <code>#模型名</code> 直接发给别人）。</p>
-<div class="jump"><b>章节</b><a href="#quickstart">快速开始</a><a href="#create">怎么提交</a><a href="#materials">素材怎么传</a><a href="#refvideo">素材上传服务</a><a href="#query">查进度取成品</a><a href="#images">生图</a><a href="#h3-skill">H3 提示词助手</a><a href="#faq">常见问题</a><a href="#billing">价格</a><a href="#errors">报错怎么办</a></div>
-<div class="mgrid">
-<div class="mcard" id="minimax-h3-image"><h4><code>minimax-h3-image</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.075 / 秒</p>
-<p>多图参考：给几张图（最多 9 张），人物长相、衣服风格就能保持一致，最长 15 秒；不收参考视频 / 音频。固定输出分辨率，统一 ¥0.075/秒。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
-<div class="mcard" id="minimax-h3-720p"><h4><code>minimax-h3-720p</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.15 / 秒</p>
-<p>支持满参数：9 图 + 3 视频 + 3 音频。固定 720P（请求里 <code>resolution</code> 写 <code>720p</code>），5–15 秒，统一 ¥0.15/秒。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
+      <section id="models">
+        <h2>视频模型目录</h2>
+        <p>点击模型卡片上的名称可直接复制精确模型名，也可以按使用场景筛选。所有视频模型均走 <code>POST /v1/videos</code>；最准实时单价以站内「模型广场」为准。</p>
 
-<div class="mcard" id="card-sdj"><h4><code>sdj-2.0/2.5/2.6</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.116–4.290 / 秒</p>
-<p>按秒新款：分辨率不写进模型名，改成请求里传 <code>resolution</code>（2.0 / 2.5：480p / 720p / 1080p / 4k，不传按 480P 算；2.6 系列：720p / 1080p / 4k，不传按 720P 算），同一款模型想省钱就调低、要清晰就调高。带参考视频<b>只按成片秒数结算</b>（参考片秒数不计）；2.0 / 2.5 带参考视频不加价，2.6 系列按参考视频价。详见下方「sdj · 按秒档」。</p></div>
-<div class="mcard" id="card-sd-perpiece"><h4><code>sd-2.5-条</code> / <code>sd-2.5-flash-720p-条</code><span class="tag per">按次</span></h4>
-<p class="price">¥6.5 / ¥5.5 一条</p>
-<p>按条款：一条视频一口价，做多久都是那个价（时长用 <code>seconds</code> 指定，不乘进价格）。<code>sd-2.5-条</code> 是 2.5 标准款，¥6.5 一条；<code>sd-2.5-flash-720p-条</code> 是 flash 快速款，固定 720P、1–30 秒任选，¥5.5 一条，不保证随时可用。详见下方「sd 2.5 · 按条档」。</p></div>
-<div class="mcard" id="kling-4.5-preview"><h4><code>kling-4.5-preview</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.288 / ¥0.720 / 秒</p>
-<p>4.5 预览款：480P / 1080P 两档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 480P 计费），时长 4–45 秒（不传按 5 秒）；按实际输出秒数结算，480p / 1080p 之外的档位会在扣费前被拦下。详见下方「kling-4.5-preview」。</p></div>
-<div class="mcard" id="card-wan3"><h4><code>wan3.0-video</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.15–0.60 / 秒</p>
-<p>官转款：480P / 720P / 1080P 三档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 1080P 计费）。参考视频秒数与输出秒数一起计费。任务完成后查进度接口会<b>直接返回官方成品直链</b>，不用走中转下载。详见下方「Wan 3.0」。</p></div>
-<div class="mcard" id="card-happywan"><h4><code>happywan</code> / <code>happywan-prime</code><span class="tag sec">按秒</span></h4>
-<p class="price">¥0.15–0.83 / 秒</p>
-<p>全能参考款：文生视频、首尾帧、参考图 / 参考视频 / 参考音频一个模型全包，4–45 秒，480P / 720P / 1080P 三档按秒计费，分辨率由 <code>resolution</code> 参数选（不传按 720P 计费）。参考视频秒数与输出秒数一起计费。<code>happywan-prime</code> 是同契约的 Prime 版（优速版），单价更高。详见下方「HappyWan」。</p></div>
-<div class="mcard" id="MiniMax-H3"><h4><code>MiniMax-H3</code>（官）<span class="tag sec">按秒</span></h4>
-<p class="price">¥0.30 / 0.40 每秒</p>
-<p>官方通道。全参数旗舰：文生 / 图生 / 首尾帧 / 参考视频 / 参考音频（9 图 + 3 视频 + 3 音频，首尾帧单独使用）；<code>resolution</code> 选 768p / 2k（缺省 768p），768P ¥0.30/秒、2K ¥0.40/秒，画幅用 <code>aspect_ratio</code>。手头没直链？去 <a href="#refvideo">素材上传服务</a> 传一个。</p></div>
-</div>
-<h3 id="minimax-h3-table">MiniMax H3 系列 · 按秒档（做几秒付几秒）</h3>
-<table><tr><th>模型</th><th>计费</th><th>时长上限</th><th>分辨率</th><th>参考素材字段</th></tr>
-<tr><td><code>minimax-h3-image</code></td><td>按秒</td><td>15 秒</td><td>固定输出</td><td>仅参考图（≤9 张）；统一 ¥0.075/秒</td></tr>
-<tr><td><code>minimax-h3-720p</code></td><td>按秒</td><td>15 秒</td><td>固定 720P</td><td>支持满参数：9 图 + 3 视频 + 3 音频 + 首尾帧；统一 ¥0.15/秒</td></tr>
+        <div class="filter-bar" id="model-filters" role="group" aria-label="按场景筛选视频模型"></div>
+        <div class="model-grid" id="model-grid"></div>
+        <noscript><p>请启用 JavaScript 查看交互式模型目录与费用速算器。</p></noscript>
 
-<tr><td><code>MiniMax-H3</code>（官方通道）</td><td>按秒</td><td>15 秒</td><td><code>resolution</code> 选 768p / 2k（缺省 768p）</td><td>支持满参数：9 图 + 3 视频 + 3 音频 + 首尾帧；768P ¥0.30/秒、2K ¥0.40/秒</td></tr>
-</table>
-<div class="note"><b>i</b><span>小贴士：在架 H3 三款：minimax-h3-image 固定输出、统一 ¥0.075/秒（仅收参考图 ≤9 张）；minimax-h3-720p 固定 720P、统一 ¥0.15/秒；官方通道 MiniMax-H3 按分辨率计价：768P ¥0.30/秒、2K ¥0.40/秒。三款均支持满参数（9 图 + 3 视频 + 3 音频，image 款仅参考图）。最准的价格以网站「模型广场」页面显示为准。</span></div>
-<div class="note"><b>i</b><span>按次档像点菜一口价：时长在范围内随便选，不影响价格；按秒档像打电话：做几秒付几秒。所有视频模型都走 <code>POST /v1/videos</code>，素材直链可用 <a href="#refvideo">上传服务</a>。最准的价格以「模型广场」为准。</span></div>
-<h3 id="sdj-table">sdj · 按秒档（分辨率用参数选；带参考视频只按成片秒数结算）</h3>
-<table><tr><th>模型</th><th>可选分辨率</th><th>价格</th><th>说明</th></tr>
-<tr id="sdj-2.0"><td><code>sdj-2.0</code></td><td><code>resolution</code>：480p / 720p / 1080p / 4k（不传按 480p）</td><td>480P ¥0.231、720P ¥0.497、1080P ¥1.239、4K ¥2.527 / 秒（4K 带参考视频为 ¥2.640）</td><td>标准款；带参考视频不加价（4K 按参考视频价），只按成片秒数算</td></tr>
-<tr id="sdj-2.5"><td><code>sdj-2.5</code></td><td><code>resolution</code>：480p / 720p / 1080p（不传按 480p；4K 暂不开放）</td><td>480P ¥0.336、720P ¥0.756、1080P ¥1.871 / 秒</td><td>画质更好的标准款；带参考视频不加价，只按成片秒数算</td></tr>
-<tr id="sdj-2.6"><td><code>sdj-2.6</code></td><td><code>resolution</code>：720p / 1080p / 4k（不传按 720p；无 480P）</td><td>720P ¥0.756、1080P ¥1.871、4K ¥3.013 / 秒（带参考视频为 ¥0.756 / ¥2.717 / ¥4.290）</td><td>新一代标准款，无 480P 档；带参考视频按参考视频价，只按成片秒数算</td></tr>
-<tr id="sdj-2.6-flash"><td><code>sdj-2.6-flash</code></td><td><code>resolution</code>：720p / 1080p（不传按 720p；无 480P）</td><td>720P ¥0.302、1080P ¥0.608 / 秒（带参考视频为 ¥0.302 / ¥0.758）</td><td>新一代 flash 快速款，无 480P 档；带参考视频按参考视频价，只按成片秒数算</td></tr>
-<tr id="sdj-2.0-fast"><td><code>sdj-2.0-fast</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.186、720P ¥0.400 / 秒</td><td>快速款；出片快，只开放到 720P，参考视频不收费</td></tr>
-<tr id="sdj-2.0-mini"><td><code>sdj-2.0-mini</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.116、720P ¥0.248 / 秒</td><td>轻量款，最便宜的一档；只开放到 720P，参考视频不收费</td></tr>
-<tr id="sdj-2.5-flash"><td><code>sdj-2.5-flash</code></td><td><code>resolution</code>：480p / 720p（不传按 480p）</td><td>480P ¥0.221、720P ¥0.497 / 秒</td><td>2.5 代的 flash 快速款；只开放到 720P，参考视频不收费</td></tr>
-</table>
-<div class="note"><b>i</b><span>sdj 的分辨率不写进模型名，同一个模型名用 <code>resolution</code> 参数选清晰度，想省钱就调低、要清晰就调高；<b>不传 <code>resolution</code> 时 2.0 / 2.5 系列按 480p、2.6 系列按 720p 出片并计费</b>。带参考视频<b>只按成片秒数结算</b>，参考片本身的时长不计入计费秒数；2.0 / 2.5（2.0 的 4K 除外）与 fast / mini / flash 带参考视频不加价，2.6 系列带参考视频按「参考视频价」计费。</span></div>
-<h3 id="sd-perpiece-table">sd 2.5 · 按条档（一条一口价，不乘时长）</h3>
-<table><tr><th>模型</th><th>价格</th><th>时长 / 分辨率</th><th>说明</th></tr>
-<tr id="sd-2.5-条"><td><code>sd-2.5-条</code></td><td>¥6.5 / 条</td><td>时长用 <code>seconds</code> 指定</td><td>2.5 标准款；按条计费，做多久都是这个价</td></tr>
-<tr id="sd-2.5-flash-720p-条"><td><code>sd-2.5-flash-720p-条</code></td><td>¥5.5 / 条</td><td>1–30 秒任选 · 固定 720P</td><td>flash 快速款；按条计费，时长不影响价格；不保证随时可用</td></tr>
-</table>
-<div class="note"><b>i</b><span>按条款像点菜一口价：<code>seconds</code> 只决定片子多长，不乘进价格；只有拿到成品才扣一条的钱，失败不扣费、冻结额度自动退回。请求示例：<code>{"model":"sd-2.5-flash-720p-条","prompt":"一只橘猫在窗台晒太阳","seconds":5}</code>。</span></div>
-<h3 id="kling-table">kling-4.5-preview（480P / 1080P 按秒，按实际输出秒数结算）</h3>
-<table><tr><th>模型</th><th>可选分辨率</th><th>价格</th><th>说明</th></tr>
-<tr id="kling-4.5-preview-row"><td><code>kling-4.5-preview</code></td><td><code>resolution</code>：480p / 1080p（不传按 480p）</td><td>480P ¥0.288、1080P ¥0.720 / 秒</td><td>时长 4–45 秒（不传按 5 秒）；按实际输出秒数结算；其它档位会在扣费前被拦下</td></tr>
-</table>
-<div class="note"><b>i</b><span>请求示例：<code>{"model":"kling-4.5-preview","prompt":"一只橘猫在窗台晒太阳","seconds":5,"resolution":"480p"}</code>；要 1080P 就把 <code>resolution</code> 换成 <code>1080p</code>，价格按档位算。</span></div>
-<h3 id="wan3">Wan 3.0（官转 · 返回官链）</h3>
-<table><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th></tr>
-<tr id="wan3.0-video"><td><code>wan3.0-video</code>（官转）</td><td>¥0.15 / 秒</td><td>¥0.30 / 秒</td><td>¥0.60 / 秒</td></tr>
-</table>
-<div class="note ok"><b>✓</b><span><b>官链</b>：<code>wan3.0-video</code> 走官方转发（官转）通道，任务完成后<b>查进度接口会直接返回官方成品直链</b>，字段为 <code>url</code> / <code>video_url</code> / <code>download_url</code>（约 24 小时有效），复制到浏览器就能直接下载，不必经过本站中转。</span></div>
-<div class="note"><b>i</b><span>按实际计费秒数结算：<b>输入参考视频秒数 + 输出视频秒数</b>；<code>resolution</code> 不填默认按 1080P 档计费（¥0.60/秒），<code>seconds</code> 不填默认 5 秒，单次最长 30 秒。失败全额退款。</span></div>
-<h3 id="happywan-section">HappyWan（全能参考 · 参考视频按秒计费）</h3>
-<table><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th></tr>
-<tr id="happywan"><td><code>happywan</code></td><td>¥0.15 / 秒</td><td>¥0.30 / 秒</td><td>¥0.60 / 秒</td></tr>
-<tr id="happywan-prime"><td><code>happywan-prime</code></td><td>¥0.207 / 秒</td><td>¥0.414 / 秒</td><td>¥0.828 / 秒</td></tr>
-</table>
-<div class="note"><b>i</b><span>一个模型覆盖文生视频、首尾帧、参考图（≤50 张）、参考视频（≤10 段）、参考音频（≤10 段），首尾帧不能和参考图 / 视频 / 音频混用。时长 <code>seconds</code> 取 4–45 的整数（不传按 5 秒，不支持 -1 智能时长）；<code>resolution</code> 不填默认按 720P 档计费（¥0.30/秒，happywan-prime 为 ¥0.414/秒）；画幅 <code>aspect_ratio</code>（也接受 <code>ratio</code>）可选 16:9 / 4:3 / 1:1 / 3:4 / 9:16 / 21:9，带参考视频时不传按 adaptive（随素材比例），其余情况不传按 16:9。</span></div>
-<div class="note warn"><b>!</b><span><b>参考视频也收费</b>：计费秒数 = 输出视频秒数 + 参考视频秒数，按同一档位单价结算（例如 720P 输出 5 秒 + 参考 5 秒 = 10 秒 × ¥0.30 = ¥3.00）。失败全额退款。</span></div>
-<div class="endpoint"><span class="m">POST</span>/v1/videos · 示例：happywan 带参考视频</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "happywan",<br>    "prompt": "参考视频 1 的人物形象与运镜风格，拍摄人物在海边奔跑",<br>    "seconds": 5,<br>    "resolution": "720p",<br>    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]<br>  }'</code></pre>
-</section>
+        <h3 id="minimax-h3-table">MiniMax H3 系列（按秒计费）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>计费</th><th>时长</th><th>分辨率</th><th>价格</th><th>能力说明</th></tr></thead><tbody id="h3-tbody"></tbody></table></div>
 
-<section id="create"><div class="eyebrow">CREATE VIDEO</div><h2>创建视频任务</h2>
-<p>提交成功后会马上回给你一个任务编号（id），这只是「订单已接单」，视频还要再做一会儿。务必把这个编号存下来，查进度、取成品全靠它。</p>
-<div class="endpoint"><span class="m">POST</span>/v1/videos</div>
-<div class="note warn"><b>!</b><span>所有视频模型都用同一个地址提交：<code>POST /v1/videos</code>。网上教程里出现的 <code>/v1/videos/generations</code> 在本站不存在（会报 404），从别家搬代码过来记得先改地址。</span></div>
-<h3 id="params">公共参数</h3>
-<table><tr><th>字段</th><th>类型</th><th>说明</th></tr>
-<tr><td><code>model</code></td><td>string</td><td>必填。用哪个模型，名字照抄模型目录里的拼写。</td></tr>
-<tr><td><code>prompt</code></td><td>string</td><td>必填。用一句大白话描述你要的画面：谁、在干嘛、什么风格，写得越具体效果越好。</td></tr>
-<tr><td><code>seconds</code> / <code>duration</code> / <code>duration_seconds</code></td><td>number</td><td>要做几秒的视频。三个名字等效，填一个就行，填整数（如 5、10）。各模型有自己的时长范围（见目录），超了会在扣费前被拦下。</td></tr>
-<tr><td><code>aspect_ratio</code></td><td>string</td><td>画面形状：<code>16:9</code> 电视横屏、<code>9:16</code> 手机竖屏（发抖音用这个）、<code>1:1</code> 方形。</td></tr>
-<tr><td><code>resolution</code> / <code>size</code></td><td>string</td><td>清晰度：480P 省钱、720P 更清楚（部分按秒款还有 1080P / 4K）。固定分辨率的模型填了也忽略。sdj 系列靠这个参数选档（480p / 720p / 1080p / 4k，不传按 480p 出片、按 480P 计费）；happywan 也靠它选档（480p / 720p / 1080p，不传按 720p 出片、按 720P 计费）；kling-4.5-preview 也靠它选档（480p / 1080p，不传按 480p 出片、按 480P 计费）。</td></tr>
-</table>
-<h3 id="materials">各工作流参考素材</h3>
-<table><tr><th>模型</th><th>素材字段</th><th>说明</th></tr>
-<tr><td>H3 系列（image / 720p / 2k / 官方 MiniMax-H3）</td><td><code>input_reference</code>: string[]</td><td>参考图 URL 数组，最多 9 张，重复 URL 自动去重；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code>，也可用 <code>ref_image_0</code>…<code>ref_image_8</code> 逐张指定。</td></tr>
-<tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_videos</code>: string[]</td><td>参考视频直链数组（≤3 段），AI 沿用其人物与运镜；兼容 <code>videos</code> / <code>video_urls</code>，单段也可用 <code>reference_video</code> / <code>video_url</code>（image 款仅收参考图，不收视频 / 音频）。</td></tr>
-<tr><td>H3 系列（720p / 2k / 官方 MiniMax-H3）</td><td><code>reference_audios</code>: string[]</td><td>参考音频直链数组（≤3 段），AI 沿用其音色与节奏；兼容 <code>audios</code> / <code>audio_urls</code>，单段也可用 <code>audio</code> / <code>audio_url</code>。</td></tr>
-<tr><td>H3 系列（720p / 官方 MiniMax-H3）</td><td><code>first_frame</code> / <code>last_frame</code>: string</td><td>首尾帧直链（也接受 <code>first_image</code> / <code>last_image</code>），尾帧可不传：画面从首帧开始、到尾帧结束。首尾帧须单独使用，不与参考图 / 视频 / 音频混用；此模式下画幅跟随首帧图，无需再传 <code>aspect_ratio</code>。</td></tr>
-<tr><td><code>happywan</code> / <code>happywan-prime</code></td><td><code>input_reference</code>（参考图 ≤50）/ <code>reference_videos</code>（≤10 段）/ <code>reference_audios</code>（≤10 段）/ <code>first_frame</code> + <code>last_frame</code></td><td>全能参考：图 / 视频 / 音频可混用；首尾帧须单独使用，不与参考素材混用；参考视频秒数计入费用。</td></tr>
-</table>
-<div class="note ok"><b>✓</b><span>给图片/音频素材的规矩只有一条：必须是一个「任何人点开这个网址都能看到」的公开链接。只存在你自己电脑里的文件、需要登录才能看的链接都不行。没有直链？用 <a href="https://h3file.939593.xyz" target="_blank">素材上传服务</a>传一下就能拿到（12 小时有效）。放心，素材打不开导致失败的任务不会收你的钱。</span></div>
-<div class="note warn"><b>!</b><span>官方通道 MiniMax-H3 的三条硬规矩，违反了会在<b>扣费前</b>被拦下（400，不扣钱）：① 参考图最多 9 张、参考视频和参考音频各最多 3 段；② 首尾帧只能单独用，不能和参考图 / 视频 / 音频一起传；③ 素材必须是公网 http(s) 直链，不能把文件内容（base64 / data URL）直接塞进请求。</span></div>
-<div class="endpoint"><span class="m">POST</span>/v1/videos · 示例：MiniMax-H3 首尾帧（画面从首帧过渡到尾帧）</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "MiniMax-H3",<br>    "prompt": "镜头缓缓推进，人物从站定到转身微笑",<br>    "seconds": 5,<br>    "resolution": "768p",<br>    "first_frame": "https://h3file.939593.xyz/f/first.jpg",<br>    "last_frame": "https://h3file.939593.xyz/f/last.jpg"<br>  }'</code></pre>
-<p style="color:var(--muted);font-size:13.5px">只传首帧也可以（去掉 <code>last_frame</code> 即可）。多图参考、参考视频的写法见上面的素材表，参考图示例见 <a href="#quickstart">快速开始</a>。</p>
-</section>
+        <h3 id="sdj-table">sdj 按秒系列（分辨率用参数选，参考视频只按成片秒数结算）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>可选 resolution</th><th>常规单价（/秒）</th><th>带参考视频单价（/秒）</th><th>说明</th></tr></thead><tbody id="sdj-tbody"></tbody></table></div>
+        <div class="note"><span class="note-icon" aria-hidden="true">i</span><span>不传 <code>resolution</code> 时，<code>sdj-2.0 / 2.5 / fast / mini / flash</code> 默认按 <code>480p</code> 出片并计费，<code>sdj-2.6 / 2.6-flash</code> 默认按 <code>720p</code> 出片并计费（无 480P 档）。带参考视频时参考片本身不计秒数，仅按成片秒数结算。</span></div>
 
-<section id="refvideo"><div class="eyebrow">REFERENCE ASSETS</div><h2>参考素材全流程（上传 → 生成 → 轮询 → 下载）</h2>
-<p>手上有段视频、几张图或一段配音，想让 AI 照着它们拍片？四步搞定：先把素材传到本站素材暂存服务拿到直链 → 把直链塞进生成请求对应字段 → 隔几秒问一次进度 → 做好了下载 MP4。下面以参考视频为例走完整流程，图片 / 音频的用法在后面。</p>
-<div class="endpoint"><span class="m">POST</span>https://h3file.939593.xyz/upload · 第 1 步：上传参考视频</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl -F "file=@my-video.mp4" https://h3file.939593.xyz/upload</code></pre>
-<p style="color:var(--muted);font-size:13.5px">返回 <code>{"url":"https://h3file.939593.xyz/f/xxxx.mp4","delete_at":...}</code>，这个 url 就是直链。文件 12 小时后自动删除，足够批量任务排队使用。也可以直接用浏览器打开 <a href="https://h3file.939593.xyz" target="_blank">h3file.939593.xyz</a> 手动上传拿链接。支持常见视频（mp4 / mov / webm…）、图片（jpg / png / webp…）和音频（mp3 / wav / m4a），单个 ≤200MB。</p>
-<div class="endpoint"><span class="m">POST</span>/v1/videos · 第 2 步：带参考视频生成（minimax-h3-720p）</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "minimax-h3-720p",<br>    "prompt": "参考这段视频的人物形象和运镜风格，拍摄一只柯基在草地奔跑",<br>    "seconds": 5,<br>    "resolution": "720p",<br>    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]<br>  }'</code></pre>
-<p style="color:var(--muted);font-size:13.5px">保存返回的 <code>id</code>（任务编号）。minimax-h3-720p 固定 720P、5–15 秒、统一 ¥0.15/秒，做几秒付几秒，失败不扣费。</p>
-<div class="endpoint"><span class="m">GET</span>/v1/videos/{task_id} · 第 3 步：轮询进度</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos/{task_id} <br>  -H "Authorization: Bearer sk-你的令牌"</code></pre>
-<p style="color:var(--muted);font-size:13.5px">每 5–15 秒查一次，看到 <code>"status": "completed"</code> 就是做好了；<code>failed</code> 是翻车（不扣费）。生成通常需要几分钟，高峰期可能 10–20 分钟，别狂刷。</p>
-<div class="endpoint"><span class="m">GET</span>/v1/videos/{task_id}/content · 第 4 步：下载成品</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos/{task_id}/content <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -o result.mp4</code></pre>
-<h3 id="ref-assets-usage">图片 / 音频怎么用</h3>
-<p>上传方式一模一样（<code>curl -F "file=@xxx.jpg" https://h3file.939593.xyz/upload</code>），拿到的直链按素材类型填进对应字段：</p>
-<table><tr><th>素材类型</th><th>填哪个字段</th><th>适配模型</th></tr>
-<tr><td>参考视频</td><td><code>reference_videos</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>happywan</code> ≤10 段（参考视频秒数计费）；sdj 2.0 / 2.5 / 2.6 系列也支持参考视频（只按成片秒数结算）</td></tr>
-<tr><td>参考图片</td><td><code>input_reference</code>（数组）</td><td><code>minimax-h3-image</code> / <code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方），H3 系 ≤9 张；<code>happywan</code> ≤50 张</td></tr>
-<tr><td>参考音频</td><td><code>reference_audios</code></td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）各 ≤3 段；<code>happywan</code> ≤10 段</td></tr>
-<tr><td>首尾帧</td><td><code>first_frame</code> + <code>last_frame</code>（尾帧可不传）</td><td><code>minimax-h3-720p</code> / <code>MiniMax-H3</code>（官方）/ <code>happywan</code>；须单独使用，不与参考图 / 视频 / 音频混用</td></tr>
-</table>
-<div class="note ok"><b>✓</b><span>素材直链的规矩：必须是公网可访问的链接。没有自己的图床/网盘直链？用上面第 1 步的上传服务就行，12 小时有效期内提交任务足够了。</span></div>
-</section>
+        <h3 id="sd-perpiece-table">sd 2.5 按条系列（一条一口价，不乘时长）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>一口价</th><th>时长与分辨率</th><th>说明</th></tr></thead><tbody id="sd-perpiece-tbody"></tbody></table></div>
 
-<section id="images"><div class="eyebrow">IMAGE GENERATION</div><h2>生图 API（OpenAI 兼容）</h2>
-<p>生图比生视频还简单：发完描述等几秒，图片直接回给你，不用轮询等进度。两种玩法：凭空画（文生图）和改已有的图（图生图，把图片当附件一起发）。需要你的令牌属于「生图」分组。</p>
-<table><tr><th>模型</th><th>定位</th><th>适合什么</th><th>计费</th></tr>
-<tr id="gpt-image-2"><td><code>gpt-image-2</code></td><td>1K 基础档</td><td>日常出图，够用就好</td><td>按张计费</td></tr>
-<tr id="gpt-image-2-high"><td><code>gpt-image-2-high</code></td><td>4K 高清档</td><td>要放大打印、抠细节</td><td>按张计费</td></tr>
-<tr id="gpt-image-2.5-flare"><td><code>gpt-image-2.5-flare</code></td><td>2.5 速度档</td><td>比质量档快 40–50%：批量出图、快速试想法、社交内容</td><td>按张计费</td></tr>
-<tr id="gpt-image-2.5-sunburst"><td><code>gpt-image-2.5-sunburst</code></td><td>2.5 质量档</td><td>细节 / 光影 / 图内文字更精：多轮改图、商品精修、正式物料</td><td>按张计费</td></tr>
-</table>
-<div class="endpoint"><span class="m">POST</span>/v1/images/generations · 文生图</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/images/generations <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "gpt-image-2",<br>    "prompt": "一只戴宇航员头盔的柯基犬，插画风格",<br>    "n": 1<br>  }'</code></pre>
-<div class="endpoint"><span class="m">POST</span>/v1/images/edits · 图生图</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/images/edits <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -F "model=gpt-image-2" <br>  -F "prompt=把这只柯基改成水彩画风格，保持姿势" <br>  -F "image=@corgi.png"</code></pre>
-<h3 id="image-params">公共参数</h3>
-<table><tr><th>字段</th><th>类型</th><th>说明</th></tr>
-<tr><td><code>model</code></td><td>string</td><td>必填。gpt-image-2 / gpt-image-2-high / gpt-image-2.5-flare（速度档）/ gpt-image-2.5-sunburst（质量档）。</td></tr>
-<tr><td><code>prompt</code></td><td>string</td><td>必填。文生图描述画面；图生图描述要做的修改。</td></tr>
-<tr><td><code>n</code></td><td>number</td><td>生成张数，按张计费。</td></tr>
-<tr><td><code>size</code></td><td>string</td><td>可选，如 <code>1024x1024</code>；档位由模型决定。</td></tr>
-<tr><td><code>image</code></td><td>file</td><td>仅 <code>/edits</code>：multipart 图片文件，支持 PNG / JPG / WebP。</td></tr>
-</table>
-<h3 id="image-response">响应格式</h3>
-<pre><code>{<br>  "created": 1789469339,<br>  "data": [<br>    {<br>      "revised_prompt": "一只戴宇航员头盔的柯基犬，插画风格",<br>      "url": "https://.../xxx.png",<br>      "b64_json": "iVBORw0KGgo..."<br>    }<br>  ]<br>}</code></pre>
-<div class="note ok"><b>✓</b><span>结果一次给两种格式：<code>url</code> 是个现成链接，浏览器打开就能看图、右键另存；<code>b64_json</code> 是图片内容本身（给程序用的）。生成失败不扣费；价格以网站「模型广场」为准。</span></div>
-</section>
+        <h3 id="kling-table">kling-4.5-preview（480P / 1080P 按秒）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>可选 resolution</th><th>价格</th><th>说明</th></tr></thead><tbody id="kling-tbody"></tbody></table></div>
 
+        <h3 id="wan3">Wan 3.0（官转，查询直接返回官方成品直链）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th></tr></thead><tbody id="wan3-tbody"></tbody></table></div>
+        <div class="note ok"><span class="note-icon" aria-hidden="true">✓</span><span><b>直返官链</b>：<code>wan3.0-video</code> 完成后，<code>GET /v1/videos/{id}</code> 会直接返回 <code>url</code> / <code>video_url</code> / <code>download_url</code>（约 24 小时有效），可直接下载无需经本站中转。计费秒数 = 参考视频秒数 + 输出秒数；<code>resolution</code> 缺省为 <code>1080p</code>，<code>seconds</code> 缺省 5 秒、最长 30 秒。</span></div>
 
-<section id="tts"><div class="eyebrow">TEXT TO SPEECH</div><h2>语音合成 API（seed-tts-3.0 · 异步任务）</h2>
-<p>把一段文字变成指定音色的语音，和做视频一样是「下单 → 等一会儿 → 取成品」：提交文本和音色拿任务编号 → 隔几秒查一次 → 状态变成 completed 后，用返回的本站直链把 MP3 下载回来。每次请求生成一条音频，单次最多 1 万字。令牌要放在已开通这个模型的分组里（在网站「模型广场」里看该模型挂的分组标签）。</p>
-<table><tr><th>用途</th><th>方法与路径</th><th>说明</th></tr>
-<tr><td>创建音频任务</td><td><code>POST /v1/audio/generations</code></td><td>提交要合成的文本与音色，返回 <code>task_id</code></td></tr>
-<tr><td>查询任务状态</td><td><code>GET /v1/audio/tasks/{task_id}</code></td><td>轮询进度；完成后 <code>result.audios[0].url</code> 就是音频直链，带时长</td></tr>
-</table>
-<div class="endpoint"><span class="m">POST</span>/v1/audio/generations · 创建音频任务</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/audio/generations <br>  -H "Authorization: Bearer sk-你的令牌" <br>  -H "Content-Type: application/json" <br>  -d '{<br>    "model": "seed-tts-3.0",<br>    "voice_id": "6954271730848240136",<br>    "prompt": "大家好，欢迎体验语音合成服务。"<br>  }'</code></pre>
-<pre><code>// 创建成功（HTTP 200）<br>{<br>  "code": 200,<br>  "data": [<br>    { "status": "submitted", "task_id": "task_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" }<br>  ]<br>}</code></pre>
-<h3 id="tts-params">请求参数</h3>
-<table><tr><th>字段</th><th>类型</th><th>说明</th></tr>
-<tr><td><code>model</code></td><td>string</td><td>必填。固定填 <code>seed-tts-3.0</code>（大小写不敏感）。</td></tr>
-<tr><td><code>prompt</code></td><td>string</td><td>必填。要合成的文本，1～10,000 个字符（标点、空格、换行都算）。</td></tr>
-<tr><td><code>voice_id</code></td><td>string</td><td>必填。音色 ID，见下方音色列表。</td></tr>
-</table>
-<div class="note warn"><b>!</b><span>这个模型<b>不支持</b> <code>scenario</code> 和任何参考素材字段（<code>image_urls</code> / <code>audio_urls</code> / <code>video_urls</code>），传了直接报 400、不扣费。也不提供回调（<code>callback_url</code>），请用轮询拿结果。</span></div>
-<h3 id="tts-query">查询任务</h3>
-<div class="endpoint"><span class="m">GET</span>/v1/audio/tasks/{task_id}</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/audio/tasks/{task_id} <br>  -H "Authorization: Bearer sk-你的令牌"</code></pre>
-<table><tr><th><code>data.status</code></th><th>含义</th></tr>
-<tr><td><code>pending</code></td><td>排队中</td></tr>
-<tr><td><code>processing</code></td><td>合成中或转存中（转存期间进度停在 95）</td></tr>
-<tr><td><b style="color:var(--ok)">completed</b></td><td>做好了：<code>result.audios[0].url</code> 取音频直链，<code>duration</code> 是秒数</td></tr>
-<tr><td><b style="color:var(--bad)">failed</b></td><td>失败，原因见 <code>error.message</code>；冻结额度已自动退回</td></tr>
-</table>
-<pre><code>// 完成后的查询响应（HTTP 200）<br>{<br>  "code": 200,<br>  "data": {<br>    "id": "task_xxx",<br>    "task_id": "task_xxx",<br>    "model": "seed-tts-3.0",<br>    "status": "completed",<br>    "progress": 100,<br>    "created": 1797865813,<br>    "completed_at": 1797865829,<br>    "result": {<br>      "audios": [<br>        { "url": "https://ai.939593.xyz/v1/tasks/task_xxx/artifacts/audio/content?access=...", "duration": 3.5 }<br>      ]<br>    },<br>    "usage": {<br>      "prompt_characters": 15,<br>      "billable_thousand_characters": 1,<br>      "output_audio_duration": 3.5,<br>      "audio_count": 1<br>    }<br>  }<br>}</code></pre>
-<div class="note ok"><b>✓</b><span><code>audios[0].url</code> 是本站的签名直链，<b>不用带令牌</b>就能下载（<code>curl -o a.mp3 "该地址"</code>），拿到手就是普通 MP3。链接是签过名的，别公开发到群里；重复查询和重复下载都不额外收钱。一般 20～40 秒出结果，建议每 3～5 秒查一次。</span></div>
-<h3 id="tts-voices">音色列表（共 50 个，<code>voice_id</code> 直接复制）</h3>
-<table><tr><th>音色名称</th><th>voice_id</th><th>性别</th><th>年龄</th><th>语言</th><th>风格</th></tr>
-<tr><td>动漫海绵</td><td><code>6954271730848240136</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>天津小哥</td><td><code>7023305056589976095</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>黛玉</td><td><code>7203252693555483196</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>台湾男生</td><td><code>7200262470802346557</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>懒小羊</td><td><code>7236944067072889405</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>猴哥</td><td><code>7236944659547689531</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>活泼女声</td><td><code>7366933865698431515</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>开朗学长</td><td><code>7382879228393427493</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>紫薇</td><td><code>7281175385486660155</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>华妃</td><td><code>7360900412167164470</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>妩媚女声</td><td><code>7459778019725414962</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>活泼女孩</td><td><code>7462472428438950452</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>生动解说</td><td><code>7592679314714268186</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>精品有声书</td><td><code>7592679474223649318</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>桃花庵主</td><td><code>7595496872207192627</code></td><td>男</td><td>中年</td><td>中文方言</td><td>情景演绎</td></tr>
-<tr><td>猪猪侠</td><td><code>7595864865109971499</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>灵动女声</td><td><code>7595874585833116170</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
-<tr><td>苏感低音</td><td><code>7595864590013960747</code></td><td>男</td><td>中年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>乌萨七</td><td><code>7595864815097090566</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>唐僧</td><td><code>7595864466315547142</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>厚实男声</td><td><code>7595864918235025961</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>阳光美眉</td><td><code>7595864529204941348</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>和蔼奶奶</td><td><code>7595874438051009050</code></td><td>女</td><td>老年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>派星星</td><td><code>7595861679376699931</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>佩奇猪</td><td><code>7595861557599277618</code></td><td>女</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>萌娃百科</td><td><code>7595860804197421594</code></td><td>男</td><td>幼儿</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>磁性男主播</td><td><code>7595862660667675178</code></td><td>男</td><td>青年</td><td>中文方言</td><td>广告口播</td></tr>
-<tr><td>清醒语录</td><td><code>7595863083214443014</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
-<tr><td>甜美软妹</td><td><code>7595864041617101353</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>小八酱</td><td><code>7595864734746808895</code></td><td>男</td><td>少年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>如来</td><td><code>7595860952910664219</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>天津小哥</td><td><code>7595861929160086062</code></td><td>男</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
-<tr><td>沉稳解说Pro</td><td><code>7595864320450236969</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>文静学姐</td><td><code>7595864392411910710</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>做作夹子音</td><td><code>7595860655865860658</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>暖心学姐</td><td><code>7595863981525307945</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>雄厚配音</td><td><code>7595863434084749830</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>猴哥</td><td><code>7595861617552658970</code></td><td>男</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>端庄女声</td><td><code>7595863846460330550</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>开朗学长</td><td><code>7595864247540650539</code></td><td>男</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>熊爸爸讲故事</td><td><code>7595862889072693802</code></td><td>男</td><td>中年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>皇上</td><td><code>7595861870636962350</code></td><td>男</td><td>中年</td><td>普通话</td><td>知名 IP</td></tr>
-<tr><td>奶萌男宝</td><td><code>7595863496596656659</code></td><td>男</td><td>少年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>调皮公主</td><td><code>7595864107316679222</code></td><td>女</td><td>少年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>温柔女声</td><td><code>7595874500562915867</code></td><td>女</td><td>青年</td><td>普通话</td><td>广告口播</td></tr>
-<tr><td>流畅女声</td><td><code>7595863207604916772</code></td><td>女</td><td>青年</td><td>普通话</td><td>适合旁白</td></tr>
-<tr><td>活泼女孩</td><td><code>7595874379712434715</code></td><td>女</td><td>青年</td><td>普通话</td><td>情景演绎</td></tr>
-<tr><td>春日部姐姐</td><td><code>7595860875005661747</code></td><td>女</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
-<tr><td>台湾腔甜妹</td><td><code>7595862579407229467</code></td><td>女</td><td>青年</td><td>中文方言</td><td>情景演绎</td></tr>
-<tr><td>知性熟女</td><td><code>7595863924013011498</code></td><td>女</td><td>中年</td><td>普通话</td><td>广告口播</td></tr>
-</table>
-</section>
+        <h3 id="happywan-section">HappyWan（全能参考，参考视频按秒计费）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>480P</th><th>720P</th><th>1080P</th><th>说明</th></tr></thead><tbody id="happywan-tbody"></tbody></table></div>
+        <div class="note warn"><span class="note-icon" aria-hidden="true">!</span><span><b>参考视频计入秒数</b>：计费秒数 = 输出视频秒数 + 参考视频秒数（例如 <code>happywan</code> 720P 输出 5 秒 + 参考 5 秒 = 10 秒 × ¥0.30 = ¥3.00）。时长 <code>seconds</code> 须为 4–45 整数（缺省 5 秒，不支持 <code>-1</code>）；<code>resolution</code> 缺省按 <code>720p</code> 计费；画幅可选 <code>16:9 / 4:3 / 1:1 / 3:4 / 9:16 / 21:9</code>（带参考视频时缺省随素材比例，其余缺省 <code>16:9</code>）；首尾帧不可与参考素材混用。</span></div>
+      </section>
 
-<section id="query"><div class="eyebrow">TASK LIFECYCLE</div><h2>查询任务与下载</h2>
-<p>像查快递一样：隔几秒查一次（别狂刷），看到「completed」就能取件了。任务有四种状态：</p>
-<div class="states">
-<div class="state"><b>queued</b><span>已接单，正在排队</span></div>
-<div class="state"><b>in_progress</b><span>制作中，稍安勿躁</span></div>
-<div class="state"><b style="color:var(--ok)">completed</b><span>做好了，快来取</span></div>
-<div class="state"><b style="color:var(--bad)">failed</b><span>翻车了，看失败原因（不扣费）</span></div>
-</div>
-<div class="endpoint"><span class="m">GET</span>/v1/videos/{task_id}</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl https://ai.939593.xyz/v1/videos/{task_id} \<br>  -H "Authorization: Bearer sk-你的令牌"</code></pre>
-<p>查询返回 OpenAI 风格的 video 对象：</p>
-<pre><code>{<br>  "id": "cgo...task_id",<br>  "object": "video",<br>  "model": "minimax-h3-720p",<br>  "status": "in_progress",   // queued | in_progress | completed | failed<br>  "progress": 50,<br>  "created_at": 1757136000,<br>  "completed_at": 1757136123,<br>  "error": null              // 失败时为 {"message": "...", "code": "task_failed"}<br>}</code></pre>
-<div class="note ok"><b>✓</b><span><b>官链</b>：<code>wan3.0-video</code>（官转）完成后，上面的查询响应会<b>直接带上官方成品直链</b>（<code>url</code> / <code>video_url</code> / <code>download_url</code>，约 24 小时有效），可直接下载。</span></div>
-<div class="note warn"><b>!</b><span>其它模型（H3 / sdj / happywan 等）的查询响应不保证带直链：取成品请走下面的 <code>/content</code> 下载接口，带上你的令牌即可，这样你的视频不会被别人偷拿。</span></div>
-<pre><code>{<br>  "id": "task_xxx",<br>  "object": "video",<br>  "model": "wan3.0-video",<br>  "status": "completed",<br>  "progress": 100,<br>  "url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",<br>  "video_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",<br>  "download_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=..."<br>}</code></pre>
-<h3 id="download">下载成品</h3>
-<div class="endpoint"><span class="m">GET</span>/v1/videos/{task_id}/content</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code>curl --continue-at - --retry 5 --retry-all-errors \<br>  -H "Authorization: Bearer sk-你的令牌" \<br>  -o "{task_id}.mp4" \<br>  https://ai.939593.xyz/v1/videos/{task_id}/content</code></pre>
-<p style="color:var(--muted);font-size:13.5px">下载回来就是普通 MP4，手机电脑都能直接放。还没做好就来取会失败，等状态变成 completed 再来；网断了别慌，接着上次下到的位置继续下就行，千万别重新下单（会重复花钱）。</p>
-</section>
+      <section id="calculator">
+        <h2>费用速算器</h2>
+        <p>下单前估算本次任务花费。所有模型均采用「预冻结 → 完成后按实际出片结算 → 失败全额退」机制。</p>
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="tab-bar" id="calc-cat" role="tablist">
+              <button type="button" class="tab-btn active" data-cat="video">视频生成</button>
+              <button type="button" class="tab-btn" data-cat="image">图像生成</button>
+              <button type="button" class="tab-btn" data-cat="tts">语音合成</button>
+            </div>
+            <div class="calc-fields" id="calc-fields"></div>
+          </div>
+          <div class="calc-result">
+            <div>
+              <p class="calc-price-label">预估费用</p>
+              <p class="calc-price-value" id="calc-value">¥1.50</p>
+              <p class="calc-formula" id="calc-formula"></p>
+            </div>
+            <p class="calc-foot">不同会员分组折扣可能不同，最终扣费以站内「模型广场」实时配置为准。</p>
+          </div>
+        </div>
+      </section>
 
-<section id="billing"><div class="eyebrow">BILLING &amp; LIMITS</div><h2>计费与调用限制</h2>
-<table><tr><th>模型</th><th>计费方式</th><th>价格</th></tr>
-<tr><td><code>minimax-h3-image</code></td><td>按实际生成秒数</td><td>固定输出分辨率，统一 ¥0.075/秒（仅参考图 ≤9 张）</td></tr>
-<tr><td><code>minimax-h3-720p</code>（参考视频版）</td><td>按实际生成秒数</td><td>固定 720P，统一 ¥0.15/秒；支持满参数：9 图 + 3 视频 + 3 音频</td></tr>
+      <section id="create">
+        <h2>创建视频任务</h2>
+        <p>提交成功后立刻返回任务编号 <code>id</code>，表示已接单排队。请妥善保存该编号，后续查进度和下载成品都依赖它。</p>
+        <div class="endpoint"><span class="method">POST</span>/v1/videos</div>
+        <div class="note warn"><span class="note-icon" aria-hidden="true">!</span><span>本站已统一使用 <code>POST /v1/videos</code>。旧教程里的 <code>/v1/videos/generations</code> 在本站会返回 404，迁移代码时请先修改路径。</span></div>
 
-<tr><td><code>MiniMax-H3</code>（全参旗舰 · 官方通道）</td><td>按实际生成秒数 × 分辨率档</td><td>768P ¥0.30、2K ¥0.40 / 秒（<code>resolution</code> 选 768p / 2k，缺省 768p；全参数：9 图 + 3 视频 + 3 音频 + 首尾帧）</td></tr>
-<tr><td><code>sdj-2.0</code> / <code>sdj-2.5</code> / <code>sdj-2.6</code> / <code>-fast</code> / <code>-mini</code> / <code>-flash</code></td><td>按出片秒数（带参考视频只按成片秒数，参考片秒数不计）</td><td><code>resolution</code> 选档：sdj-2.0 480P ¥0.231、720P ¥0.497、1080P ¥1.239、4K ¥2.527；sdj-2.5 480P ¥0.336、720P ¥0.756、1080P ¥1.871（暂不开放 4K）；sdj-2.6 720P ¥0.756、1080P ¥1.871、4K ¥3.013；sdj-2.6-flash 720P ¥0.302、1080P ¥0.608；fast 480P ¥0.186、720P ¥0.400；mini 480P ¥0.116、720P ¥0.248；flash 480P ¥0.221、720P ¥0.497 / 秒（2.0 / 2.5 / fast / mini / flash 不传按 480P 计，2.6 系列不传按 720P 计）。<b>参考视频</b>：2.0 / 2.5 与 fast / mini / flash 不加价（sdj-2.0 4K 按参考视频价 ¥2.640）；2.6 系列带参考视频按参考视频价（sdj-2.6 ¥0.756 / ¥2.717 / ¥4.290，sdj-2.6-flash ¥0.302 / ¥0.758）</td></tr>
-<tr><td><code>sd-2.5-条</code> / <code>sd-2.5-flash-720p-条</code>（按条档）</td><td>按成功生成条数</td><td>一口价 ¥6.5 / ¥5.5 每条；时长不影响价格（flash 固定 720P、1–30 秒任选），失败不扣费</td></tr>
-<tr><td><code>kling-4.5-preview</code></td><td>按实际输出秒数 × 分辨率档</td><td>480P ¥0.288、1080P ¥0.720 / 秒（<code>resolution</code> 不传按 480P 计；时长 4–45 秒，不传按 5 秒）</td></tr>
-<tr><td><code>wan3.0-video</code>（官转 · 返回官链）</td><td>按实际生成秒数（输入参考视频 + 输出视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒</td></tr>
-<tr><td><code>happywan</code>（全能参考）</td><td>按实际计费秒数（输出视频 + 输入参考视频）</td><td>480P ¥0.15、720P ¥0.30、1080P ¥0.60 / 秒（<code>resolution</code> 不传按 720P 计）</td></tr>
-<tr><td><code>happywan-prime</code>（全能参考 · Prime 版）</td><td>按实际计费秒数（输出视频 + 输入参考视频）</td><td>480P ¥0.207、720P ¥0.414、1080P ¥0.828 / 秒（<code>resolution</code> 不传按 720P 计）</td></tr>
-<tr><td>GPT Image 系列（<code>gpt-image-2</code> / <code>-high</code> / <code>2.5-flare</code> / <code>2.5-sunburst</code>）</td><td>按成功张数</td><td>¥0.10 / 张（n 为张数，失败不扣费）</td></tr>
-<tr><td><code>seed-tts-3.0</code>（语音合成）</td><td>按 <code>prompt</code> 字符数向上取整到千字</td><td>¥0.975 / 千字（1～1000 字按 1 千字计，单次最多 1 万字）；与音频时长无关，失败全额退</td></tr>
-</table>
-<div class="note ok"><b>✓</b><span>放心付：只有真正拿到成品才扣钱。参数填错、任务翻车、没出片，冻结的额度都会自动退回来，失败不收一分钱。</span></div>
-<div class="note"><b>i</b><span>扣费像酒店预授权：下单时先按你的要求冻一笔预估费用，成品出来后按实际时长和清晰度多退少补。不同会员分组价格可能不同，以「模型广场」显示为准。</span></div>
-</section>
+        <h3 id="params">公共参数</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>model</code></td><td>string</td><td>必填。模型名，严格按模型目录拼写。</td></tr>
+            <tr><td><code>prompt</code></td><td>string</td><td>必填。画面描述：主体、动作、镜头与风格越具体，出片越稳定。</td></tr>
+            <tr><td><code>seconds</code> / <code>duration</code> / <code>duration_seconds</code></td><td>number</td><td>视频秒数（三者等效，填整数即可）。超出模型允许范围会在扣费前拦截。</td></tr>
+            <tr><td><code>aspect_ratio</code></td><td>string</td><td>画幅比例，如 <code>16:9</code>（横屏）、<code>9:16</code>（竖屏）、<code>1:1</code>（方形）；HappyWan 也接受 <code>ratio</code>。</td></tr>
+            <tr><td><code>resolution</code> / <code>size</code></td><td>string</td><td>清晰度档位。未传时的默认档：<code>sdj 2.0/2.5</code> 与 <code>kling-4.5-preview</code> 为 <code>480p</code>；<code>sdj 2.6</code> 与 <code>happywan</code> 系列为 <code>720p</code>；<code>MiniMax-H3</code> 为 <code>768p</code>；<code>wan3.0-video</code> 为 <code>1080p</code>。固定分辨率模型传此字段会被忽略或拦下 1080P/2K。</td></tr>
+          </tbody>
+        </table></div>
 
-<section id="h3-skill"><div class="eyebrow">H3 PROMPT SKILL</div><h2>H3 提示词助手（Skills，一条命令装好）</h2>
-<p>H3 出片效果很大程度取决于提示词。官方开源了一个 <code>h3-prompt-writing</code> Skill（技能包），装到你常用的 AI 助手（Claude Code / Codex / Cursor 等任何能读本地文件的 agent）后，你只要用大白话说想要什么画面，它就会自动改写成 H3 要的标准结构：<code>integrated_multimodal_description</code>（画面描述）、<code>overall_soundscape</code>（环境声）、<code>non_diegetic_music</code>（配乐），并处理好首尾帧衔接、参考素材标签（<code>&lt;Picture 1&gt;</code> / <code>&lt;Video 1&gt;</code> / <code>&lt;Audio 1&gt;</code>）和总时长。</p>
-<p>覆盖 H3 全部 5 种生成模式：文生视频 T2VA、单图 I2VA、首尾帧 FL2VA、尾帧 L2VA、多参考 Ref2VA。仓库里另有 8 个风格模板（极简产品广告、3D 动画短片、纸艺定格、手绘实拍、音乐视频字幕等）。Skill 纯本地运行，不调用外部 API，也不限制助手品牌。</p>
-<div class="endpoint"><span class="m">SHELL</span>一条命令安装（复制到终端回车，需要 Node.js）</div>
-<pre><button class="copy" onclick="copyPre(this)">复制</button><code># 只装 H3 提示词助手（推荐）
+        <h3 id="materials">各工作流参考素材字段</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>模型</th><th>素材字段</th><th>限制与别名</th></tr></thead>
+          <tbody>
+            <tr><td><code>MiniMax-H3</code> / <code>minimax-h3-image</code></td><td><code>input_reference</code>: string[]</td><td>参考图公网直链数组（≤9 张，自动去重）；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code> 与 <code>ref_image_0</code>…<code>ref_image_8</code>。</td></tr>
+            <tr><td><code>MiniMax-H3</code></td><td><code>reference_videos</code> / <code>reference_audios</code></td><td>参考视频与参考音频各 ≤3 段（<code>minimax-h3-image</code> 仅收参考图）。兼容 <code>videos</code> / <code>video_urls</code> / <code>reference_video</code> / <code>audios</code> / <code>audio_url</code>。</td></tr>
+            <tr><td><code>MiniMax-H3</code></td><td><code>first_frame</code> / <code>last_frame</code></td><td>首尾帧直链（兼容 <code>first_image</code> / <code>last_image</code>），尾帧可省略；首尾帧须单独使用，不可与参考图/视频/音频混用，画幅跟随首帧无需传 <code>aspect_ratio</code>。</td></tr>
+            <tr><td><code>happywan</code> / <code>happywan-prime</code></td><td><code>input_reference</code> / <code>reference_videos</code> / <code>reference_audios</code> / <code>first_frame</code> + <code>last_frame</code></td><td>支持 ≤50 图、≤10 视频、≤10 音频混用；首尾帧须单独使用。参考视频秒数与输出秒数一起计费。</td></tr>
+            <tr><td><code>sdj</code> 系列 / <code>wan3.0-video</code></td><td><code>input_reference</code> / <code>reference_videos</code></td><td>均支持参考图与参考视频。<code>sdj</code> 带参考视频只按成片秒数算；<code>wan3.0-video</code> 参考视频秒数计入计费秒数。</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note warn"><span class="note-icon" aria-hidden="true">!</span><span><code>MiniMax-H3</code> 官方通道三条扣费前校验规则（触发即返回 400 不扣费）：① 参考图 ≤9 张、视频与音频各 ≤3 段；② 首尾帧不可与参考素材混传；③ 所有素材须为公网 <code>http(s)</code> 直链，不支持 base64 / data URL。</span></div>
+
+        <div class="endpoint"><span class="method">POST</span>/v1/videos · 示例：MiniMax-H3 首尾帧过渡</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MiniMax-H3",
+    "prompt": "镜头缓缓推进，人物从站定到转身微笑",
+    "seconds": 5,
+    "resolution": "768p",
+    "first_frame": "https://h3file.939593.xyz/f/first.jpg",
+    "last_frame": "https://h3file.939593.xyz/f/last.jpg"
+  }'</code></pre></div>
+      </section>
+
+      <section id="refvideo">
+        <h2>参考素材全流程（上传 → 生成 → 轮询 → 下载）</h2>
+        <p>本地的图片、视频或音频必须先变成公网可访问直链，才能传给视频接口。如果手头没有自己的图床或对象存储，可以直接使用本站免费暂存服务 <a href="https://h3file.939593.xyz" target="_blank" rel="noopener">h3file.939593.xyz</a>（单个文件 ≤200 MB，12 小时后自动清理）。</p>
+
+        <div class="endpoint"><span class="method">POST</span>https://h3file.939593.xyz/upload · 第 1 步：上传本地素材拿直链</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl -F "file=@my-video.mp4" https://h3file.939593.xyz/upload</code></pre></div>
+        <p>接口会返回 <code>{"url":"https://h3file.939593.xyz/f/xxxx.mp4","delete_at":...}</code>，支持 mp4 / mov / webm、jpg / png / webp 与 mp3 / wav / m4a，也可以直接在浏览器打开网页拖入上传。</p>
+
+        <div class="endpoint"><span class="method">POST</span>/v1/videos · 第 2 步：携带参考视频发起任务</div>
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="ref-h3">MiniMax-H3（参考片不计秒）</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ref-hw">happywan（全能参考）</button>
+          </div>
+          <div class="tab-panel active" id="ref-h3">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MiniMax-H3",
+    "prompt": "参考这段视频的人物形象和运镜风格，拍摄一只柯基在草地奔跑",
+    "seconds": 5,
+    "resolution": "768p",
+    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]
+  }'</code></pre></div>
+          </div>
+          <div class="tab-panel" id="ref-hw">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happywan",
+    "prompt": "参考这段视频的人物形象和运镜风格，拍摄一只柯基在草地奔跑",
+    "seconds": 5,
+    "resolution": "720p",
+    "reference_videos": ["https://h3file.939593.xyz/f/xxxx.mp4"]
+  }'</code></pre></div>
+          </div>
+        </div>
+
+        <div class="endpoint"><span class="method">GET</span>/v1/videos/{task_id} · 第 3 步：每 5–15 秒查一次进度</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos/{task_id} \
+  -H "Authorization: Bearer sk-你的令牌"</code></pre></div>
+
+        <div class="endpoint"><span class="method">GET</span>/v1/videos/{task_id}/content · 第 4 步：下载成品 MP4</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl --continue-at - --retry 5 --retry-all-errors \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -o result.mp4 \
+  https://ai.939593.xyz/v1/videos/{task_id}/content</code></pre></div>
+
+        <h3 id="ref-assets-usage">图片 / 音频 / 首尾帧字段速查</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>素材类型</th><th>对应字段</th><th>适配模型与上限</th></tr></thead>
+          <tbody>
+            <tr><td>参考视频</td><td><code>reference_videos</code></td><td><code>MiniMax-H3</code> ≤3 段；<code>happywan</code> / <code>happywan-prime</code> ≤10 段（参考片计秒）；<code>wan3.0-video</code>（参考片计秒）；<code>sdj</code> 2.0 / 2.5 / 2.6 系列（只按成片秒数结算）</td></tr>
+            <tr><td>参考图片</td><td><code>input_reference</code></td><td><code>minimax-h3-image</code> / <code>MiniMax-H3</code> ≤9 张；<code>happywan</code> / <code>happywan-prime</code> ≤50 张；<code>wan3.0-video</code> / <code>sdj</code> 系列均支持</td></tr>
+            <tr><td>参考音频</td><td><code>reference_audios</code></td><td><code>MiniMax-H3</code> ≤3 段；<code>happywan</code> / <code>happywan-prime</code> ≤10 段</td></tr>
+            <tr><td>首尾帧</td><td><code>first_frame</code> + <code>last_frame</code></td><td><code>MiniMax-H3</code> / <code>happywan</code> / <code>happywan-prime</code>（尾帧可省略；不可与参考素材混用）</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="query">
+        <h2>查询任务与下载</h2>
+        <p>每隔 5–15 秒轮询一次任务状态，看到 <code>completed</code> 即可下载成品。任务共有四种状态：</p>
+        <div class="states-grid">
+          <div class="state-card"><b>queued</b><span>已接单，排队中</span></div>
+          <div class="state-card"><b>in_progress</b><span>正在生成</span></div>
+          <div class="state-card"><b class="state-ok">completed</b><span>已完成，可下载</span></div>
+          <div class="state-card"><b class="state-bad">failed</b><span>失败不扣费</span></div>
+        </div>
+
+        <div class="endpoint"><span class="method">GET</span>/v1/videos/{task_id}</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/videos/{task_id} \
+  -H "Authorization: Bearer sk-你的令牌"</code></pre></div>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="res-std">标准查询响应（H3 / sdj / HappyWan）</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="res-wan">官链响应（wan3.0-video）</button>
+          </div>
+          <div class="tab-panel active" id="res-std">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>{
+  "id": "task_xxxxxxxxxxxxxxxx",
+  "object": "video",
+  "model": "MiniMax-H3",
+  "status": "in_progress",
+  "progress": 50,
+  "created_at": 1757136000,
+  "completed_at": null,
+  "error": null
+}</code></pre></div>
+          </div>
+          <div class="tab-panel" id="res-wan">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>{
+  "id": "task_xxxxxxxxxxxxxxxx",
+  "object": "video",
+  "model": "wan3.0-video",
+  "status": "completed",
+  "progress": 100,
+  "url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",
+  "video_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=...",
+  "download_url": "https://dashscope-result-xxxx.oss-cn-beijing.aliyuncs.com/xxx.mp4?Expires=..."
+}</code></pre></div>
+          </div>
+        </div>
+
+        <h3 id="download">下载成品</h3>
+        <div class="endpoint"><span class="method">GET</span>/v1/videos/{task_id}/content</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl --continue-at - --retry 5 --retry-all-errors \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -o "{task_id}.mp4" \
+  https://ai.939593.xyz/v1/videos/{task_id}/content</code></pre></div>
+        <p>除 <code>wan3.0-video</code> 直接返回官链外，其余模型请统一通过 <code>/content</code> 鉴权下载。若中途断网，带 <code>--continue-at -</code> 续传即可，切勿重复下单。</p>
+      </section>
+
+      <section id="images">
+        <h2>生图 API（OpenAI 兼容）</h2>
+        <p>生图接口为同步返回：提交请求等待几秒即可直接拿到图片结果，无需轮询。GPT Image 系列需使用 <code>生图</code> 分组令牌，豆包 Seedream 5.5 需使用 <code>豆包生图</code> 分组令牌。</p>
+
+        <h3>GPT Image 2 / 2.6 系列（<code>生图</code> 分组）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>档位</th><th>单价</th><th>适用场景</th></tr></thead><tbody id="gpt-image-tbody"></tbody></table></div>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="img-gen">文生图 · POST /v1/images/generations</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="img-edit">图生图 · POST /v1/images/edits</button>
+          </div>
+          <div class="tab-panel active" id="img-gen">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/images/generations \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-image-2.6-sunburst",
+    "prompt": "一只戴宇航员头盔的柯基犬，插画风格",
+    "n": 1
+  }'</code></pre></div>
+          </div>
+          <div class="tab-panel" id="img-edit">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/images/edits \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -F "model=gpt-image-2" \
+  -F "prompt=把这只柯基改成水彩画风格，保持姿势" \
+  -F "image=@corgi.png"</code></pre></div>
+          </div>
+        </div>
+
+        <h3 id="image-params">GPT Image 公共参数</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>model</code></td><td>string</td><td>必填。上表 6 款在架模型名之一。</td></tr>
+            <tr><td><code>prompt</code></td><td>string</td><td>必填。文生图描述目标画面；图生图描述修改指令。</td></tr>
+            <tr><td><code>n</code></td><td>number</td><td>生成张数，按成功张数计费。</td></tr>
+            <tr><td><code>size</code></td><td>string</td><td>可选，如 <code>1024x1024</code>；高清 4K 档位由模型名决定。</td></tr>
+            <tr><td><code>image</code></td><td>file</td><td>仅 <code>/edits</code>：multipart 图片附件，支持 PNG / JPG / WebP。</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="seedream">豆包 Seedream 5.5（<code>豆包生图</code> 分组 · 官方价 7 折）</h3>
+        <p id="doubao-seedream-5-5-261028">模型名 <code>doubao-seedream-5-5-261028</code>。网关在后台自动完成异步任务轮询，客户端调用 <code>POST /v1/images/generations</code> 仍可同步拿到图片结果。支持文生图、最多 10 张参考图编辑、透明底抠图与最多 30 层的图层拆分。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>计费项</th><th>7 折实价</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>输出图（≤1.5K）</td><td class="td-num">¥0.091 / 张</td><td>单张输出总像素 ≤ 2,601,123 px（对应 <code>1K</code> / <code>1.5K</code> 档）</td></tr>
+            <tr><td>输出图（&gt;1.5K / 2K）</td><td class="td-num">¥0.161 / 张</td><td>单张输出总像素 &gt; 2,601,123 px（<code>size</code> 缺省为 <code>2K</code>）</td></tr>
+            <tr><td>参考输入图</td><td class="td-num">¥0.035 / 张</td><td>按请求传入的参考图张数计费（最多 10 张）</td></tr>
+            <tr><td>图层拆分</td><td class="td-num">按实出总张数算</td><td>设 <code>layer_decomposition: true</code>（需恰好 1 张输入图），底图 + 各图层按各自像素档汇总结算</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sdm-t2i">文生图（2K）</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sdm-i2i">多图参考 / 透明底</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sdm-layer">图层拆分</button>
+          </div>
+          <div class="tab-panel active" id="sdm-t2i">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/images/generations \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "极简北欧风咖啡杯产品摄影，柔和自然窗光，干净浅灰桌面",
+    "size": "2K",
+    "output_format": "png",
+    "watermark": false
+  }'</code></pre></div>
+          </div>
+          <div class="tab-panel" id="sdm-i2i">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/images/generations \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "提取主体商品，保持原有材质与光影，输出透明背景",
+    "image": ["https://h3file.939593.xyz/f/product.png"],
+    "size": "1.5K",
+    "background": "transparent",
+    "output_format": "png"
+  }'</code></pre></div>
+          </div>
+          <div class="tab-panel" id="sdm-layer">
+            <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/images/generations \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "将海报拆分为前景人物、标题文字与背景图层",
+    "image": ["https://h3file.939593.xyz/f/poster.png"],
+    "size": "1K",
+    "layer_decomposition": true,
+    "layer_decomposition_options": { "max_images": 5 }
+  }'</code></pre></div>
+          </div>
+        </div>
+        <div class="note"><span class="note-icon" aria-hidden="true">i</span><span><code>size</code> 接受 <code>1K</code> / <code>1.5K</code> / <code>2K</code> 或自定义 <code>宽x高</code>（总像素 921,600–4,624,220，宽高比 1/16–16，不支持 <code>auto</code>）。<code>image</code> 支持公网 <code>http(s)</code> 链接或小写 <code>data:image/&lt;format&gt;;base64,...</code>；<code>background: "transparent"</code> 需恰好 1 张输入图且不能与 <code>jpeg</code> 组合。</span></div>
+
+        <h3 id="image-response">生图响应格式</h3>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>{
+  "created": 1789469339,
+  "data": [
+    {
+      "revised_prompt": "一只戴宇航员头盔的柯基犬，插画风格",
+      "url": "https://.../xxx.png",
+      "b64_json": "iVBORw0KGgo..."
+    }
+  ]
+}</code></pre></div>
+        <div class="note ok"><span class="note-icon" aria-hidden="true">✓</span><span>响应包含可直接访问的 <code>url</code>（或给程序直接解码的 <code>b64_json</code>）。生图失败不扣费。</span></div>
+      </section>
+
+      <section id="tts">
+        <h2>语音合成 API（<code>seed-tts-3.0</code> · 异步音频任务）</h2>
+        <p>使用 <code>豆包-tts</code> 分组令牌。采用「提交文本拿 <code>task_id</code> → 轮询进度 → 用本站签名直链下载 MP3」流程。单次最多 10,000 字，按 <code>prompt</code> 字符数向上取整到千字计费（<strong>¥0.975 / 千字</strong>），与生成音频时长无关，失败全额退回。</p>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>用途</th><th>方法与路径</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>创建音频任务</td><td><code>POST /v1/audio/generations</code></td><td>提交文本与 <code>voice_id</code>，返回 <code>task_id</code></td></tr>
+            <tr><td>查询任务状态</td><td><code>GET /v1/audio/tasks/{task_id}</code></td><td>完成后 <code>result.audios[0].url</code> 即为免令牌 MP3 签名直链</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="endpoint"><span class="method">POST</span>/v1/audio/generations · 创建音频任务</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/audio/generations \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seed-tts-3.0",
+    "voice_id": "6954271730848240136",
+    "prompt": "大家好，欢迎体验语音合成服务。"
+  }'</code></pre></div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>{
+  "code": 200,
+  "data": [
+    { "status": "submitted", "task_id": "task_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" }
+  ]
+}</code></pre></div>
+
+        <h3 id="tts-params">请求参数</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>model</code></td><td>string</td><td>必填，固定填 <code>seed-tts-3.0</code>（大小写不敏感）。</td></tr>
+            <tr><td><code>prompt</code></td><td>string</td><td>必填，1–10,000 个字符（标点、空格、换行均计入）。</td></tr>
+            <tr><td><code>voice_id</code></td><td>string</td><td>必填，从下方 50 种音色中一键复制。</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn"><span class="note-icon" aria-hidden="true">!</span><span>不支持 <code>scenario</code> 及任何参考素材字段（<code>image_urls</code> / <code>audio_urls</code> / <code>video_urls</code>），传入会直接报 400 且不扣费；也不支持 <code>callback_url</code>，请通过轮询获取结果。</span></div>
+
+        <h3 id="tts-query">查询任务与下载</h3>
+        <div class="endpoint"><span class="method">GET</span>/v1/audio/tasks/{task_id}</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>curl https://ai.939593.xyz/v1/audio/tasks/{task_id} \
+  -H "Authorization: Bearer sk-你的令牌"</code></pre></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th><code>data.status</code></th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td><code>pending</code></td><td>排队中</td></tr>
+            <tr><td><code>processing</code></td><td>合成或转存中（转存期间进度停在 95）</td></tr>
+            <tr><td><b class="state-ok">completed</b></td><td>已完成：<code>result.audios[0].url</code> 为本站签名 MP3 直链，<code>duration</code> 为时长（秒）</td></tr>
+            <tr><td><b class="state-bad">failed</b></td><td>失败，详见 <code>error.message</code>；冻结额度自动退回</td></tr>
+          </tbody>
+        </table></div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>{
+  "code": 200,
+  "data": {
+    "id": "task_xxx",
+    "task_id": "task_xxx",
+    "model": "seed-tts-3.0",
+    "status": "completed",
+    "progress": 100,
+    "created": 1797865813,
+    "completed_at": 1797865829,
+    "result": {
+      "audios": [
+        { "url": "https://ai.939593.xyz/v1/tasks/task_xxx/artifacts/audio/content?access=...", "duration": 3.5 }
+      ]
+    },
+    "usage": {
+      "prompt_characters": 15,
+      "billable_thousand_characters": 1,
+      "output_audio_duration": 3.5,
+      "audio_count": 1
+    }
+  }
+}</code></pre></div>
+        <div class="note ok"><span class="note-icon" aria-hidden="true">✓</span><span><code>audios[0].url</code> 为本站签名直链，直接 <code>curl -o out.mp3 "该地址"</code> 即可下载，无需带令牌；重复查询和重复下载均不额外收费。通常 20–40 秒完成，建议每 3–5 秒查一次。</span></div>
+
+        <h3 id="tts-voices">音色列表（共 50 个，支持搜索与一键复制）</h3>
+        <div class="voice-toolbar">
+          <input type="search" id="voice-search" class="voice-search" placeholder="搜索音色名、风格或 voice_id…" aria-label="搜索音色">
+          <select id="voice-gender" class="voice-select" aria-label="按性别筛选">
+            <option value="all">全部性别</option>
+            <option value="女">女声</option>
+            <option value="男">男声</option>
+            <option value="—">经典未标注</option>
+          </select>
+          <select id="voice-style" class="voice-select" aria-label="按风格筛选">
+            <option value="all">全部风格</option>
+            <option value="情景演绎">情景演绎</option>
+            <option value="适合旁白">适合旁白</option>
+            <option value="知名 IP">知名 IP</option>
+            <option value="广告口播">广告口播</option>
+            <option value="—">经典未标注</option>
+          </select>
+          <span class="voice-count" id="voice-count">共 50 个音色</span>
+        </div>
+        <div class="table-wrap voice-scroll" id="voice-scroll">
+          <table><thead><tr><th>音色名称</th><th>voice_id</th><th>性别</th><th>年龄 / 语言</th><th>风格</th><th>操作</th></tr></thead><tbody id="voice-tbody"></tbody></table>
+        </div>
+        <div class="voice-footer">
+          <button type="button" class="pill-btn" id="voice-expand">展开全部 50 个音色</button>
+        </div>
+      </section>
+
+      <section id="billing">
+        <h2>全站计费汇总</h2>
+        <p>所有模型汇总对照表（与上方各章节共用同一份配置）。想直接算总价可使用上方的 <a href="#calculator">费用速算器</a>。</p>
+        <div class="table-wrap"><table><thead><tr><th>模型</th><th>计费方式</th><th>参考单价</th></tr></thead><tbody id="billing-tbody"></tbody></table></div>
+        <div class="note ok"><span class="note-icon" aria-hidden="true">✓</span><span><b>失败全额退</b>：下单时先按请求预冻结一笔估算额度，成品生成后按实际秒数/像素档多退少补；参数错误、素材打不开或上游失败均全额退回冻结额度。</span></div>
+      </section>
+
+      <section id="h3-skill">
+        <h2>H3 提示词助手（Skills 一键安装）</h2>
+        <p>MiniMax 官方开源了 <code>h3-prompt-writing</code> 技能包，装到 Claude Code / Codex / Cursor 等支持本地 Skills 的 AI 助手后，用大白话描述想法就能自动改写为 H3 标准结构（<code>integrated_multimodal_description</code>、<code>overall_soundscape</code>、<code>non_diegetic_music</code>），并规范好 <code>&lt;Picture 1&gt;</code> / <code>&lt;Video 1&gt;</code> / <code>&lt;Audio 1&gt;</code> 引用标签，覆盖文生、图生、首尾帧、尾帧与多参考 5 种模式及 8 个风格模板。纯本地运行，不额外调用外部 API。</p>
+        <div class="endpoint"><span class="method">SHELL</span>复制到终端执行（需 Node.js）</div>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code># 只装 H3 提示词助手（推荐）
 npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing
 
-# 先看看仓库里有哪些 skills
+# 查看仓库全部 skills
 npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --list
 
-# 一次装全部（1 个提示词 + 8 个风格模板）
-npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill '*'</code></pre>
-<p style="color:var(--muted);font-size:13px">用法：装好后对 AI 助手说「用 H3 提示词助手帮我写一段 10 秒海边日落的提示词」，把它返回的提示词粘到本站 <code>POST /v1/videos</code> 的 <code>prompt</code> 字段即可。安装源为 MiniMax 官方开源仓库：<a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank">github.com/MiniMax-AI/MiniMax-H3</a>。</p>
-</section>
+# 安装全部（1 个提示词助手 + 8 个风格模板）
+npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill '*'</code></pre></div>
+        <p>安装源为官方仓库：<a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">github.com/MiniMax-AI/MiniMax-H3</a>。</p>
+      </section>
 
-<section id="faq"><div class="eyebrow">FAQ</div><h2>常见问题（小白版）</h2>
-<h3 id="faq-nocode">完全不会编程，能用吗？</h3>
-<p>能。两个办法：① 打开 <a href="https://canvas.939593.xyz" target="_blank">无限画布</a>，像用修图软件一样拖拽素材、打字描述、点生成，全程不写代码；② 复制本页的示例，只改「令牌」和「想要什么内容」两个地方，也能跑。</p>
-<h3 id="faq-money">钱怎么算？失败了收不收钱？</h3>
-<p>带「按次」的模型一条一口价，做多久都那个价；带「按秒」的做几秒付几秒。只有真正拿到成品才扣钱——参数填错、任务翻车、素材打不开，一分不扣，冻结的额度自动退回。</p>
-<h3 id="faq-wait">一条视频要等多久？</h3>
-<p>一般 2–5 分钟。高峰期可能 10–20 分钟，属正常排队，别狂刷查询（5–15 秒查一次足够），更不要重新下单（会重复花钱）。</p>
-<h3 id="faq-asset">「素材直链」是什么？我只有手机里的文件怎么办？</h3>
-<p>直链 = 一个任何人点开都能看到/下载的网址。本地文件先传到我们的 <a href="#refvideo">素材上传服务</a>（h3file.939593.xyz），拿到链接填进请求即可。链接 12 小时有效，足够批量任务排队。</p>
-<h3 id="faq-resolution">480P / 720P / 1080P 怎么选？</h3>
-<p>发朋友圈、快速试想法用 480P（最便宜）；正式发布用 720P（清晰且不贵）；要更高清可用 wan3.0 系的 1080P 或 H3 的 2K 档。</p>
-<h3 id="faq-fail">任务失败了，一般是什么原因？</h3>
-<p>最常见的三个：① 素材链接打不开（换上传服务重新传）；② 时长超出该模型的范围（对照模型目录改秒数）；③ 真人脸素材被内容安全拦截（换角度或漫画风）。失败都不扣钱，改好重发即可。</p>
-<h3 id="faq-save">成品和素材能存多久？</h3>
-<p>成品视频做好后请尽快下载到自己设备长期保存（平台不承诺永久保留）；上传的素材 12 小时后自动删除。</p>
-<h3 id="faq-token">令牌是什么？在哪拿？别人能用我的吗？</h3>
-<p>令牌（sk- 开头）= 你的钥匙 + 钱包，登录网站在「令牌」页创建。谁拿到它就能花你的额度，别发群里、别写进公开代码；泄露了随时在网站禁用重发。</p>
-</section>
+      <section id="faq">
+        <h2>常见问题</h2>
+        <div class="faq-list">
+          <details class="faq-item" id="faq-nocode" open><summary>完全不会编程，能用吗？</summary><p>可以。直接打开 <a href="https://canvas.939593.xyz" target="_blank" rel="noopener">无限画布</a>，网页拖拽素材、填描述就能出片；或者直接复制本页 cURL 示例，只改「令牌」和「画面描述」两处即可运行。</p></details>
+          <details class="faq-item" id="faq-money"><summary>钱怎么算？失败了收不收钱？</summary><p>带「按条」标签的一条一口价；带「按秒」的做几秒付几秒（<code>wan3.0-video</code> 与 <code>happywan</code> 系列参考视频秒数一并计费，<code>sdj</code> 系列参考视频不计秒数）。只有拿到成品才扣费，失败自动退还冻结额度。</p></details>
+          <details class="faq-item" id="faq-wait"><summary>一条视频要等多久？</summary><p>一般 2–5 分钟，高峰期可能 10–20 分钟。请每 5–15 秒查一次进度，不要高频刷查询，也不要重复提交以免重复扣费。</p></details>
+          <details class="faq-item" id="faq-asset"><summary>什么是「素材直链」？本地文件怎么传？</summary><p>直链指任何人打开即可直接访问/下载的公网 <code>http(s)</code> 地址。本地文件可先传到本站免费暂存服务 <a href="#refvideo">h3file.939593.xyz</a>（单个 ≤200 MB，12 小时有效），拿到链接后填进请求即可。</p></details>
+          <details class="faq-item" id="faq-resolution"><summary>480P / 720P / 1080P / 2K / 4K 怎么选？</summary><p>快速试想法选 480P（<code>sdj-2.0-mini</code> / <code>wan3.0-video</code> / <code>happywan</code> 最划算）；正式发布常用 720P / 1080P；需要更高清可选 <code>MiniMax-H3</code> 2K 档或 <code>sdj-2.0 / 2.6</code> 的 4K 档。</p></details>
+          <details class="faq-item" id="faq-fail"><summary>任务失败常见原因有哪些？</summary><p>最常见三类：① 素材链接无法公网访问（改用 h3file 重传）；② <code>seconds</code> 或 <code>resolution</code> 超出该模型允许范围；③ 真人脸或敏感词触发内容安全审核。失败均不扣费，修正后重提即可。</p></details>
+          <details class="faq-item" id="faq-save"><summary>成品与上传素材会保存多久？</summary><p>成品生成后请及时下载到自有存储长期保留（<code>wan3.0-video</code> 官链约 24 小时有效）；h3file 上传的参考素材 12 小时后自动删除。</p></details>
+          <details class="faq-item" id="faq-token"><summary>令牌在哪拿？泄露了怎么办？</summary><p>登录站内在「令牌」页创建，选择对应业务分组即可。令牌等同于额度钥匙，切勿公开分享；若不慎泄露，立即在站内禁用该令牌并新建一把。</p></details>
+        </div>
+      </section>
 
-<section id="errors" style="border-bottom:0"><div class="eyebrow">ERROR HANDLING</div><h2>错误处理</h2>
-<p>出问题时别慌，报错信息里都会写原因（message 字段）。找客服或管理员排查时，把「时间 + 模型名 + 任务编号 + 报错内容」一起发过去就好：</p>
-<pre><code>// 参数错误（400）<br>{<br>  "error": {<br>    "message": "prompt is required (request id: ...)",<br>    "type": "new_api_error",<br>    "code": ""<br>  }<br>}<br><br>// 任务不存在（400）<br>{ "code": "task_not_exist", "message": "task_not_exist", "data": null }</code></pre>
-<table><tr><th>状态码</th><th>含义</th><th>建议</th></tr>
-<tr><td>400</td><td>填写有误</td><td>检查模型名拼写、描述是否为空、时长范围、素材链接能否打开。参考素材超出数量、首尾帧与参考素材混用、素材不是公网直链，同样会被拦下报 400，不扣钱。</td></tr>
-<tr><td>401 / 403</td><td>钥匙不对</td><td>令牌抄错/被禁用，或你的分组用不了这个模型。</td></tr>
-<tr><td>402</td><td>余额不足</td><td>充值或更换有额度的账号。</td></tr>
-<tr><td>404</td><td>路径或资源不存在</td><td>确认 API Base URL 与任务 ID；本站无 <code>/v1/videos/generations</code> 路径。</td></tr>
-<tr><td>429</td><td>点太快了</td><td>歇一会儿再发，别一秒连发好几个。</td></tr>
-<tr><td>503</td><td>没有这个模型</td><td>多半是模型名拼错了（报 model_not_found），照目录抄一遍。</td></tr>
-<tr><td>502 / 504</td><td>后厨出状况</td><td>服务器或上游临时抽风，拿任务编号过几分钟查一下，别马上重新下单。</td></tr>
-</table>
-<div class="note"><b>上线检查</b><span>正式接入前：用真实域名和 HTTPS 跑通创建 → 轮询 → 下载全链路；确认令牌不出现在日志与前端；为失败、余额不足、429、超时与重复提交写好明确处理分支。</span></div>
-</section>
-</main>
+      <section id="errors">
+        <h2>错误处理</h2>
+        <p>排查异常时，请提供「时间 + 模型名 + 任务编号 + 报错 <code>message</code>」（切勿发送 API 令牌）：</p>
+        <div class="code-block"><button type="button" class="copy-code">复制</button><pre><code>// 参数错误（HTTP 400）
+{
+  "error": {
+    "message": "prompt is required (request id: ...)",
+    "type": "new_api_error",
+    "code": ""
+  }
+}
 
-<footer><div class="wrap">
-<p>天才第一步 · 视频生成、生图与语音合成服务文档（MiniMax H3 / sdj / GPT Image / seed-tts-3.0）</p>
-<p>价格与可用模型以站内模型广场实时配置为准 · 反馈时请提供时间、模型、任务 ID 与错误码，不要发送 API 令牌</p>
-</div></footer>
+// 任务不存在（HTTP 400）
+{ "code": "task_not_exist", "message": "task_not_exist", "data": null }</code></pre></div>
 
-<script>
-/**
- * 切换代码示例标签页显示。
- * @param {HTMLElement} btn 被点击的标签按钮
- * @param {string} id 目标面板元素 ID
- */
-function tab(btn, id) {
-  document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.remove('on'); });
-  btn.classList.add('on');
-  document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('on'); });
-  document.getElementById(id).classList.add('on');
-}
-/**
- * 复制<pre>代码块文本到剪贴板。
- * @param {HTMLElement} btn 复制按钮
- */
-function copyPre(btn) {
-  var code = btn.parentElement.querySelector('code');
-  copyText(btn, code.innerText);
-}
-/**
- * 复制指定文本并给出按钮反馈。
- * @param {HTMLElement} btn 触发按钮
- * @param {string} text 要复制的文本
- */
-function copyText(btn, text) {
-  navigator.clipboard.writeText(text).then(function () {
-    var old = btn.textContent;
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = old; }, 1400);
-  });
-}
-/**
- * 切换深浅色主题并持久化选择。
- */
-function toggleTheme() {
-  var dark = document.documentElement.classList.toggle('dark');
-  localStorage.setItem('video-doc-theme', dark ? 'dark' : 'light');
-  document.getElementById('theme').textContent = dark ? '浅色' : '深色';
-}
-if (localStorage.getItem('video-doc-theme') === 'dark') {
-  document.documentElement.classList.add('dark');
-  document.getElementById('theme').textContent = '浅色';
-}
-</script>
-</body></html>
+        <div class="table-wrap"><table>
+          <thead><tr><th>状态码</th><th>含义</th><th>处理建议</th></tr></thead>
+          <tbody>
+            <tr><td class="td-num">400</td><td>参数或素材校验未通过</td><td>检查模型名、必填项、时长与分辨率范围、公网直链有效性以及首尾帧互斥规则（扣费前拦截，不扣钱）。</td></tr>
+            <tr><td class="td-num">401 / 403</td><td>鉴权或分组无权限</td><td>检查 <code>Bearer </code> 前缀、令牌状态，以及令牌是否处于对应模型分组。</td></tr>
+            <tr><td class="td-num">402</td><td>余额不足</td><td>充值或切换有余额账号。</td></tr>
+            <tr><td class="td-num">404</td><td>路径或任务不存在</td><td>确认 Base URL 与任务 ID；本站无 <code>/v1/videos/generations</code>。</td></tr>
+            <tr><td class="td-num">429</td><td>请求过快</td><td>降低并发与轮询频率，增加退避重试。</td></tr>
+            <tr><td class="td-num">503</td><td>模型不可用</td><td>通常为模型名拼错或模型已下架，请对照目录核对拼写。</td></tr>
+            <tr><td class="td-num">502 / 504</td><td>上游或网关临时波动</td><td>拿已有任务 ID 稍后再查，避免立即重下造成重复扣费。</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note"><span class="note-icon" aria-hidden="true">i</span><span><b>上线前自检</b>：使用真实域名和 HTTPS 跑通创建 → 轮询 → 下载闭环；确认令牌未写入日志和前端代码；为 402、429、超时与任务失败编写明确处理分支。</span></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>天才第一步 · 视频、生图与语音合成开发者文档</p>
+      <p>实时价格与模型上下架以站内「模型广场」为准 · 反馈问题请附时间、模型、任务 ID 与错误码，勿发令牌</p>
+    </div>
+  </footer>
+
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
