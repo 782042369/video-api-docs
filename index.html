@@ -233,7 +233,7 @@ print("saved", f"{task_id}.mp4")</code></pre></div>
 
         <h3 id="sdj-table">sdj 按秒系列（分辨率用参数选，参考视频只按成片秒数结算）</h3>
         <div class="table-wrap"><table><thead><tr><th>模型</th><th>可选 resolution</th><th>常规单价（/秒）</th><th>带参考视频单价（/秒）</th><th>说明</th></tr></thead><tbody id="sdj-tbody"></tbody></table></div>
-        <div class="note"><span class="note-icon" aria-hidden="true">i</span><span>不传 <code>resolution</code> 时，<code>sdj-2.0 / 2.5 / fast / mini / flash</code> 默认按 <code>480p</code> 出片并计费，<code>sdj-2.6 / 2.6-flash</code> 默认按 <code>720p</code> 出片并计费（无 480P 档）。带参考视频时参考片本身不计秒数，仅按成片秒数结算。</span></div>
+        <div class="note"><span class="note-icon" aria-hidden="true">i</span><span>不传 <code>resolution</code> 时，<code>sdj-2.0 / 2.5 / fast / mini / flash</code> 默认按 <code>480p</code> 出片并计费，<code>sdj-2.6 / 2.6-flash</code> 默认按 <code>720p</code> 出片并计费（sdj-2.6 无 480P 档）。带参考视频时参考片本身不计秒数，仅按成片秒数 × 该档参考视频单价结算。</span></div>
 
         <h3 id="sd-perpiece-table">sd 2.5 按条系列（一条一口价，不乘时长）</h3>
         <div class="table-wrap"><table><thead><tr><th>模型</th><th>一口价</th><th>时长与分辨率</th><th>说明</th></tr></thead><tbody id="sd-perpiece-tbody"></tbody></table></div>
