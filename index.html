@@ -295,8 +295,8 @@ print("saved", f"{task_id}.mp4")</code></pre></div>
         <div class="table-wrap"><table>
           <thead><tr><th>模型</th><th>素材字段</th><th>限制与别名</th></tr></thead>
           <tbody>
-            <tr><td><code>MiniMax-H3</code> / <code>minimax-h3-image</code></td><td><code>input_reference</code>: string[]</td><td>参考图公网直链数组（≤9 张，自动去重）；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code> 与 <code>ref_image_0</code>…<code>ref_image_8</code>。</td></tr>
-            <tr><td><code>MiniMax-H3</code></td><td><code>reference_videos</code> / <code>reference_audios</code></td><td>参考视频与参考音频各 ≤3 段（<code>minimax-h3-image</code> 仅收参考图）。兼容 <code>videos</code> / <code>video_urls</code> / <code>reference_video</code> / <code>audios</code> / <code>audio_url</code>。</td></tr>
+            <tr><td><code>MiniMax-H3</code></td><td><code>input_reference</code>: string[]</td><td>参考图公网直链数组（≤9 张，自动去重）；兼容 <code>image</code> / <code>images</code> / <code>image_url</code> / <code>image_urls</code> / <code>reference_images</code> 与 <code>ref_image_0</code>…<code>ref_image_8</code>。</td></tr>
+            <tr><td><code>MiniMax-H3</code></td><td><code>reference_videos</code> / <code>reference_audios</code></td><td>参考视频与参考音频各 ≤3 段。兼容 <code>videos</code> / <code>video_urls</code> / <code>reference_video</code> / <code>audios</code> / <code>audio_url</code>。</td></tr>
             <tr><td><code>MiniMax-H3</code></td><td><code>first_frame</code> / <code>last_frame</code></td><td>首尾帧直链（兼容 <code>first_image</code> / <code>last_image</code>），尾帧可省略；首尾帧须单独使用，不可与参考图/视频/音频混用，画幅跟随首帧无需传 <code>aspect_ratio</code>。</td></tr>
             <tr><td><code>happywan</code> / <code>happywan-prime</code></td><td><code>input_reference</code> / <code>reference_videos</code> / <code>reference_audios</code> / <code>first_frame</code> + <code>last_frame</code></td><td>支持 ≤50 图、≤10 视频、≤10 音频混用；首尾帧须单独使用。参考视频秒数与输出秒数一起计费。</td></tr>
             <tr><td><code>sdj</code> 系列 / <code>wan3.0-video</code></td><td><code>input_reference</code> / <code>reference_videos</code></td><td>均支持参考图与参考视频。<code>sdj</code> 带参考视频只按成片秒数算；<code>wan3.0-video</code> 参考视频秒数计入计费秒数。</td></tr>
@@ -374,7 +374,7 @@ print("saved", f"{task_id}.mp4")</code></pre></div>
           <thead><tr><th>素材类型</th><th>对应字段</th><th>适配模型与上限</th></tr></thead>
           <tbody>
             <tr><td>参考视频</td><td><code>reference_videos</code></td><td><code>MiniMax-H3</code> ≤3 段；<code>happywan</code> / <code>happywan-prime</code> ≤10 段（参考片计秒）；<code>wan3.0-video</code>（参考片计秒）；<code>sdj</code> 2.0 / 2.5 / 2.6 系列（只按成片秒数结算）</td></tr>
-            <tr><td>参考图片</td><td><code>input_reference</code></td><td><code>minimax-h3-image</code> / <code>MiniMax-H3</code> ≤9 张；<code>happywan</code> / <code>happywan-prime</code> ≤50 张；<code>wan3.0-video</code> / <code>sdj</code> 系列均支持</td></tr>
+            <tr><td>参考图片</td><td><code>input_reference</code></td><td><code>MiniMax-H3</code> ≤9 张；<code>happywan</code> / <code>happywan-prime</code> ≤50 张；<code>wan3.0-video</code> / <code>sdj</code> 系列均支持</td></tr>
             <tr><td>参考音频</td><td><code>reference_audios</code></td><td><code>MiniMax-H3</code> ≤3 段；<code>happywan</code> / <code>happywan-prime</code> ≤10 段</td></tr>
             <tr><td>首尾帧</td><td><code>first_frame</code> + <code>last_frame</code></td><td><code>MiniMax-H3</code> / <code>happywan</code> / <code>happywan-prime</code>（尾帧可省略；不可与参考素材混用）</td></tr>
           </tbody>

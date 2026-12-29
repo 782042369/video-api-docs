@@ -21,17 +21,6 @@ window.DOCS_CATALOG = {
       target: "#minimax-h3-table",
     },
     {
-      id: "minimax-h3-image",
-      models: ["minimax-h3-image"],
-      badge: "按秒",
-      badgeKind: "sec",
-      price: "¥0.075 / 秒",
-      summary: "海螺 H3 多图参考专用款，需传 1–9 张参考图保持人物与画风一致，固定输出分辨率（736P），不收参考视频与音频，最长 15 秒。",
-      meta: ["必传 1–9 参考图", "固定 736P", "1–15 秒"],
-      tags: ["all", "budget"],
-      target: "#minimax-h3-table",
-    },
-    {
       id: "card-sdj",
       models: ["sdj-2.0", "sdj-2.5", "sdj-2.6", "sdj-2.6-flash"],
       badge: "按秒",
@@ -89,15 +78,6 @@ window.DOCS_CATALOG = {
   ],
 
   h3Rows: [
-    {
-      id: "row-minimax-h3-image",
-      model: "minimax-h3-image",
-      billing: "按秒",
-      duration: "1–15 秒",
-      resolution: "固定 736P 输出",
-      price: "¥0.075 / 秒",
-      note: "必传 1–9 张参考图，不收参考视频与音频，不支持 1080P / 2K",
-    },
     {
       id: "row-MiniMax-H3",
       model: "MiniMax-H3",
@@ -237,7 +217,6 @@ window.DOCS_CATALOG = {
     {
       category: "视频生成（视频分组）",
       rows: [
-        { model: "minimax-h3-image", rule: "按输出秒数", price: "¥0.075 / 秒（固定 736P，仅参考图 ≤9 张）" },
         { model: "MiniMax-H3", rule: "按输出秒数 × 分辨率", price: "768P ¥0.30、2K ¥0.40 / 秒（缺省 768P）" },
         { model: "sdj-2.0-mini", rule: "按输出秒数 × 分辨率（参考片不计秒）", price: "480P ¥0.116、720P ¥0.248 / 秒（缺省 480P；参考视频 ¥0.165 / ¥0.248）" },
         { model: "sdj-2.0-fast", rule: "按输出秒数 × 分辨率（参考片不计秒）", price: "480P ¥0.186、720P ¥0.400 / 秒（缺省 480P；参考视频 ¥0.209 / ¥0.400）" },
@@ -272,7 +251,6 @@ window.DOCS_CATALOG = {
   estimator: {
     video: [
       { id: "MiniMax-H3", label: "MiniMax-H3（官方全参）", mode: "sec", min: 1, max: 15, def: 5, refBills: false, tiers: { "768P": 0.3, "2K": 0.4 }, defTier: "768P" },
-      { id: "minimax-h3-image", label: "minimax-h3-image（多图参考）", mode: "sec", min: 1, max: 15, def: 5, refBills: false, tiers: { "固定 736P": 0.075 }, defTier: "固定 736P" },
       { id: "happywan", label: "happywan（全能参考）", mode: "sec", min: 4, max: 45, def: 5, refBills: true, tiers: { "480P": 0.15, "720P": 0.3, "1080P": 0.6 }, defTier: "720P" },
       { id: "happywan-prime", label: "happywan-prime（Prime 优速）", mode: "sec", min: 4, max: 45, def: 5, refBills: true, tiers: { "480P": 0.207, "720P": 0.414, "1080P": 0.828 }, defTier: "720P" },
       { id: "wan3.0-video", label: "wan3.0-video（官转直链）", mode: "sec", min: 1, max: 30, def: 5, refBills: true, tiers: { "480P": 0.135, "720P": 0.27, "1080P": 0.54 }, defTier: "1080P" },
